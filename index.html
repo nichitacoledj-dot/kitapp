@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ritm — energia ta</title>
+<meta name="theme-color" content="#6f9f84">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fbf6ee;--ink:#24382f;--mute:#6f7d75;--card:rgba(255,255,255,.72);--line:#e4ddd0;--g:#4f7a66;--gs:#e1ece5;--r:#c9644f;--rs:#f7e3de;--l:#7d6a9c;--ls:#ece6f2;--w:#c98a3e;--ws:#f9eedc;--b1:#f1c9d6;--b2:#f6dfb8;--b3:#c9e0d2;--glass:rgba(255,255,255,.3);--gb:rgba(255,255,255,.7)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17201c;--ink:#eaf1ec;--mute:#9aaba1;--card:rgba(40,54,47,.7);--line:#33443b;--g:#8fc2a8;--gs:#2a3d33;--r:#ee9a86;--rs:#432a25;--l:#b9a6dc;--ls:#322c42;--w:#e5ad66;--ws:#3f3220;--b1:#4a2e3b;--b2:#4a3f26;--b3:#274236;--glass:rgba(30,42,36,.38);--gb:rgba(255,255,255,.22)}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.9;z-index:0;pointer-events:none}
+.blob.a{width:340px;height:340px;background:var(--b1);top:-90px;left:-80px}
+.blob.b{width:320px;height:320px;background:var(--b2);top:38%;right:-120px}
+.blob.c{width:360px;height:360px;background:var(--b3);bottom:-100px;left:-60px}
+main{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:22px 18px 140px}
+h1,h2,h3,.big{font-family:Fraunces,Georgia,serif;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}
+.top h1{font-size:34px;line-height:1}
+.top small{font-size:10.5px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px}
+.card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--gb);border-radius:24px;padding:18px;margin-bottom:14px;box-shadow:0 6px 24px rgba(60,80,70,.07)}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.big{font-size:60px;line-height:1}.big span{font-size:18px;color:var(--mute);font-family:Inter;font-weight:400}
+.chip{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;background:var(--gs);color:var(--g);margin:6px 6px 0 0}
+.chip.n{background:var(--rs);color:var(--r)}
+.chip.w{background:var(--ws);color:var(--w);font-weight:500}
+.lbl{color:var(--mute);font-size:13px}
+.st{font-family:Fraunces,serif;font-weight:600;font-size:16px}
+h2{font-size:22px;margin:22px 2px 4px}
+.sub{color:var(--mute);font-size:13px;margin:0 2px 12px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:16px;padding:11px 12px;font:inherit;background:rgba(255,255,255,.5);color:var(--ink);outline:none}
+textarea{min-height:104px;resize:vertical}
+textarea:focus,input[type=text]:focus{border-color:var(--g)}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}
+input[type=time],input[type=number],select{border:1px solid var(--line);border-radius:12px;padding:9px;font:inherit;background:rgba(255,255,255,.5);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}
+.btn{flex:1;background:var(--g);color:#fff;border-radius:99px;padding:13px;font-weight:600;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.s{background:var(--gs);color:var(--g);flex:none;padding:9px 14px;font-size:13px}
+.btn.o{background:transparent;border:1px solid var(--line);color:var(--ink);flex:none;padding:8px 12px;font-size:12.5px;border-radius:99px}
+.btn.o.on{background:var(--g);color:#fff;border-color:var(--g)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{border-radius:20px;padding:14px}.mini.g{background:var(--gs)}.mini.r{background:var(--rs)}
+.mini b{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.mini .big{font-size:36px;margin:4px 0}
+.rec{background:var(--ls)}
+.rec .t{font-size:11px;color:var(--l);letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.alert-box{background:var(--ws);border:1px solid var(--w);border-radius:16px;padding:11px 13px;margin-top:10px;font-size:13px;color:var(--ink);display:none}
+.alert-box.show{display:block;animation:in .3s ease}
+.alert-box b{color:var(--w);display:block;margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.alert-box.danger{background:var(--rs);border-color:var(--r)}
+.alert-box.danger b{color:var(--r)}
+.pred-note{background:var(--gs);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:12.5px;color:var(--ink);line-height:1.4}
+.pred-note.warn{background:var(--rs)}
+svg text{font-family:Inter,sans-serif}
+.view{display:none}.view.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.badge{font-size:10.5px;background:var(--g);color:#fff;border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:middle;font-family:Inter;font-weight:500}
+.badge.l{background:var(--l)}
+.bar{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:8px}
+.bar div{flex:1;border-radius:10px 10px 4px 4px;background:var(--g);opacity:.75;position:relative;min-height:4px}
+.bar span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:var(--mute)}
+.bl{display:flex;gap:8px;margin-top:4px}.bl span{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;width:min(400px,calc(100% - 28px));display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:99px;background:var(--glass);backdrop-filter:blur(26px) saturate(190%) brightness(1.05);-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.05);border:1px solid var(--gb);box-shadow:0 10px 34px rgba(40,60,50,.18),inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.2)}
+nav .pl{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:99px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff,0 3px 12px rgba(40,60,50,.12);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+nav button{position:relative;background:none;color:var(--mute);padding:9px 0 7px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:99px}
+nav button.on{color:var(--g);font-weight:600}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+input[type=range]{width:100%;accent-color:var(--g);margin:4px 0 10px}
+.hint{font-size:12px;color:var(--mute);margin-top:8px}
+.q-item{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.q-item:last-of-type{border-bottom:0;margin-bottom:6px}
+.q-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dev-card{border:1.5px dashed var(--l);background:var(--ls)}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:600}
+.switch input{accent-color:var(--l);width:16px;height:16px}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;font-size:11.5px;color:var(--mute);margin-top:4px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{display:inline-block;width:16px;height:2px}
+.lvl-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);background:rgba(120,140,130,.08);border-radius:10px;padding:6px 10px;margin-top:8px}
+.bio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.bio-box{background:rgba(120,140,130,.09);border-radius:14px;padding:9px 10px;text-align:center}
+.bio-box b{display:block;font-size:15px;font-family:Fraunces,serif}
+.bio-box span{font-size:11px;color:var(--mute)}
+.circ-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* BREATHE TIMER CARD & FULL-SCREEN GAUSSIAN AURA OVERLAY */
+.breath-trigger{position:relative;overflow:hidden;cursor:pointer;text-align:center;padding:26px 18px;border:1.5px solid rgba(14,104,201,.28);transition:transform .2s,box-shadow .2s}
+.breath-trigger:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(14,104,201,.14)}
+.mini-aura{width:128px;height:128px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#05193d 0%,#0b4ca8 34%,#3ca3f7 68%,rgba(135,206,250,0) 76%);filter:blur(.3px);box-shadow:0 0 36px rgba(14,104,201,.32);color:#fff;font-family:Fraunces,serif;font-size:17px;letter-spacing:.02em}
+.preset-row{display:flex;gap:8px;margin-bottom:14px}
+.preset-row .btn.o{flex:1;text-align:center;padding:10px 8px}
+.ctrl-box{background:rgba(120,140,130,.08);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.ctrl-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:4px}
+
+#breathe-overlay{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(32px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 48%,#eef6fe 0%,#dfeefb 55%,#d2e5f8 100%);color:#10233c;overflow:hidden}
+#breathe-overlay.open{display:flex;animation:fadeOv .45s ease}
+@keyframes fadeOv{from{opacity:0}to{opacity:1}}
+.fs-top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.fs-pill{background:rgba(255,255,255,.68);backdrop-filter:blur(10px);border:1px solid rgba(16,35,60,.1);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500;color:#10233c}
+.fs-stage{position:relative;width:min(88vw,400px);height:min(88vw,400px);display:grid;place-items:center;z-index:1}
+.aura-halo{position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,rgba(14,104,201,.42) 0%,rgba(66,168,245,.26) 46%,rgba(135,206,250,0) 76%);filter:blur(32px);transform:scale(.62);opacity:.45;will-change:transform,opacity,filter}
+.aura-ring{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle,#030b1c 0%,#062a69 26%,#0e68c9 52%,#42a8f5 74%,rgba(135,206,250,0) 96%);filter:blur(18px);transform:scale(.56);opacity:.45;will-change:transform,opacity,filter}
+.aura-core-text{position:relative;z-index:3;text-align:center;pointer-events:none}
+.aura-word{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:500;color:#ffffff;text-shadow:0 2px 16px rgba(3,11,28,.65);letter-spacing:.02em}
+.aura-sub{font-size:13px;color:rgba(255,255,255,.88);margin-top:4px;font-weight:500;text-shadow:0 1px 8px rgba(3,11,28,.55)}
+.fs-bottom{width:100%;max-width:360px;text-align:center;z-index:2}
+.fs-clock{font-family:Fraunces,serif;font-size:32px;color:#10233c;margin-bottom:12px}
+.fs-actions{display:flex;gap:10px;justify-content:center}
+.fs-btn{border-radius:99px;padding:12px 22px;font-weight:600;font-size:14px;background:#0e68c9;color:#fff;box-shadow:0 6px 20px rgba(14,104,201,.28)}
+.fs-btn.sec{background:rgba(255,255,255,.78);color:#10233c;border:1px solid rgba(16,35,60,.12);box-shadow:none}
+/* ===== REDESIGN v2: orange / pixel / mono ===== */
+:root{--bg:#fff8ee;--ink:#1f1712;--mute:#8d7c6d;--card:rgba(255,255,255,.82);--line:#f0e3d2;--g:#f2541b;--gs:#ffe6d8;--r:#d92b1f;--rs:#fddcd6;--l:#7c5cd6;--ls:#ece7fb;--w:#e08a00;--ws:#fff0d0;--b1:#ffd0b5;--b2:#ffe6ae;--b3:#ffc2b0;--glass:rgba(255,255,255,.42);--gb:rgba(255,255,255,.85)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17100c;--ink:#fbefe4;--mute:#b19f90;--card:rgba(48,34,27,.74);--line:#3f2e25;--g:#ff7a3d;--gs:#4a2a1c;--r:#ff6b5c;--rs:#4d221d;--l:#b7a2f2;--ls:#2f2744;--w:#f0b04a;--ws:#413018;--b1:#5a2a16;--b2:#4f3a14;--b3:#552219;--glass:rgba(40,28,22,.5);--gb:rgba(255,255,255,.16)}}
+.top small,.mini b,.rec .t,.badge,.alert-box b,.lvl-legend,.leg,.bio-box span,.seg-l,.seg-t,.bl span{font-family:'JetBrains Mono',monospace}
+svg text{font-family:'JetBrains Mono',Inter,monospace}
+.card{border-radius:22px;box-shadow:0 10px 30px rgba(242,84,27,.07)}
+.btn{background:linear-gradient(135deg,#ff7a3d,#f2541b);box-shadow:0 6px 16px rgba(242,84,27,.26)}
+.btn.s,.btn.o{box-shadow:none}.btn.s{background:var(--gs)}
+.btn.o.on{background:var(--g)}
+.bar div{background:linear-gradient(180deg,#c98f86,#ffc58a);opacity:1}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.seg-t{display:flex;justify-content:space-between;font-size:9.5px;color:var(--mute);margin-bottom:3px}
+.seg-l{font-size:10px;letter-spacing:.12em;color:var(--mute);margin:10px 0 4px}
+.seg{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;height:16px}
+.seg i{border-radius:2px;background:rgba(120,90,70,.13)}
+.evh{display:flex;justify-content:space-between;align-items:flex-start}
+#px{opacity:.95;margin-top:2px}
+.nowl{pointer-events:none}
+
+.pred-note.warn{background:var(--ws);color:var(--ink)}
+.alert-box.danger{background:var(--ws);border-color:transparent}.alert-box.danger b{color:var(--w)}
+.tip{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1px solid var(--line);color:var(--mute);font:600 10px 'JetBrains Mono',monospace;background:transparent;margin-left:7px;vertical-align:middle;cursor:pointer;padding:0;line-height:1}
+h2 .tip{font-size:10px}
+#tipbox{position:fixed;z-index:70;max-width:250px;background:var(--ink);color:var(--bg);padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.45;display:none;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+body[data-v="0"] .blob{opacity:.45}
+.dayrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;min-height:30px}
+.dt{font:600 15px Inter,sans-serif}.dt span{color:#b8ab9e;font-weight:500}
+.home{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:31px;line-height:1.16;letter-spacing:-.01em}
+.home .d{color:var(--ink)}.home .g{color:#b8ab9e}
+.hstats{display:flex;gap:18px;margin-top:26px;font-size:12.5px;color:#b0a396}.hstats b{color:var(--mute);font-weight:500}
+#sheet{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(440px,100%);height:min(54vh,480px);background:#100d0b;border-radius:30px 30px 0 0;z-index:3;flex-direction:column;color-scheme:dark;color:#fbefe4;--ink:#fbefe4;--mute:#a99888;--line:rgba(255,255,255,.13);--g:#ff7a3d;--gs:rgba(255,122,61,.2);--r:#ff6b5c;--rs:rgba(255,107,92,.2);--w:#f0b04a;--ws:rgba(240,176,74,.14);--card:rgba(255,255,255,.06)}
+body[data-v="0"] #sheet{display:flex}
+.sh-dots{display:flex;justify-content:center;gap:6px;padding:12px 0 2px}.sh-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.22);cursor:pointer}.sh-dots i.on{background:#fff}
+#sh-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+#sh-track::-webkit-scrollbar{display:none}
+.sh-p{flex:0 0 100%;scroll-snap-align:start;padding:10px 22px 110px;overflow-y:auto}
+#sheet textarea{background:rgba(255,255,255,.06);border-color:transparent;color:var(--ink);min-height:84px;border-radius:18px}
+#sheet textarea::placeholder{color:#7d6e62}
+#sheet input[type=time]{background:rgba(255,255,255,.08);border-color:transparent;color:var(--ink)}
+#sheet .seg i{background:rgba(255,255,255,.1)}
+#sheet .alert-box{color:var(--ink)}
+#sheet .big{font-size:52px}
+body[data-v="0"] nav{background:rgba(34,29,26,.78);border-color:rgba(255,255,255,.12)}
+body[data-v="0"] nav .pl{background:rgba(255,255,255,.14);box-shadow:none}
+body[data-v="0"] nav button{color:#a99888}body[data-v="0"] nav button.on{color:#fff}
+
+/* ===== v5: calm palette (sage green · baby blue · one dusty rose), white bg, weather ===== */
+:root{--bg:#fff;--ink:#26332f;--mute:#7d8a85;--card:rgba(246,249,247,.96);--line:#e5ece8;--g:#6f9f84;--gs:#e5f0e9;--r:#c98f86;--rs:#f7e9e6;--l:#5d8ab8;--ls:#e8f0f8;--w:#9a8650;--ws:#f6f1e3;--glass:rgba(255,255,255,.7);--gb:rgba(110,140,125,.18);--wx1:#dbe9f6;--wx2:#eaf3fb;--wxs:#f3dc9a;--wxm:#dbe6f4;--wxd:#86b2dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2523;--ink:#eef2ef;--mute:#9aa8a2;--card:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--g:#9cc7a8;--gs:rgba(156,199,168,.16);--r:#dba099;--rs:rgba(219,160,153,.14);--l:#9bbfe6;--ls:rgba(155,191,230,.14);--w:#d8c88f;--ws:rgba(216,200,143,.12);--glass:rgba(40,52,49,.6);--gb:rgba(255,255,255,.12);--wx1:#3a4a52;--wx2:#2f3d44;--wxs:#d9c27a;--wxm:#c9d6e6;--wxd:#7fa6cf}
+textarea,input[type=text],input[type=time],input[type=number],select{background:rgba(255,255,255,.08)}}
+.blob{display:none}
+.card{box-shadow:none;border:1px solid var(--line)}
+.btn{background:linear-gradient(135deg,#7bab90,#5f9078);box-shadow:0 6px 16px rgba(95,144,120,.22)}
+.bar div{background:linear-gradient(180deg,#8db7e0,#b9dcc6)}
+.home .g,.dt span{color:#93a39c}
+.hstats{color:#93a39c}
+#sheet{background:#3a4743;color:#f2f1ea;--ink:#f2f1ea;--mute:#b3bfb9;--line:rgba(255,255,255,.14);--g:#a9d1b5;--gs:rgba(169,209,181,.2);--r:#e3aaa2;--rs:rgba(227,170,162,.18);--l:#a9c9ea;--w:#e8dba8;--ws:rgba(232,219,168,.14);--card:rgba(255,255,255,.07)}
+#sheet textarea{background:rgba(255,255,255,.08)}
+#sheet .btn{background:linear-gradient(135deg,#a9d1b5,#8fbfa0);color:#27403a;box-shadow:none}
+body[data-v="0"] nav{background:rgba(42,54,50,.82);border-color:rgba(255,255,255,.1)}
+.breath-trigger{border:1.5px solid rgba(125,170,205,.35)}
+.breath-trigger:hover{box-shadow:0 12px 30px rgba(125,170,205,.18)}
+.mini-aura{background:radial-gradient(circle,#78b0da 0%,#a5cfe8 42%,#cfe8dc 68%,rgba(207,232,220,0) 76%);box-shadow:0 0 36px rgba(125,170,205,.28);color:#24433f}
+#breathe-overlay{background:radial-gradient(circle at 50% 48%,#f6fbf8 0%,#e8f3f1 55%,#dcebf3 100%);color:#2d4a44}
+.aura-halo{background:radial-gradient(circle,rgba(125,176,214,.4) 0%,rgba(169,209,190,.28) 46%,rgba(207,232,220,0) 76%)}
+.aura-ring{background:radial-gradient(circle,#78b0da 0%,#8fc0dc 30%,#a9d1c2 56%,#cfe6dc 78%,rgba(207,232,220,0) 96%)}
+.aura-word{color:#24433f;text-shadow:none}
+.aura-sub{color:rgba(36,67,63,.72);text-shadow:none}
+.fs-clock,.fs-pill{color:#2d4a44}
+.fs-btn{background:#6f9f84;box-shadow:0 6px 20px rgba(95,144,120,.25)}
+.fs-btn.sec{background:rgba(255,255,255,.8);color:#2d4a44}
+#wx{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(440px,100%);height:230px;z-index:0;pointer-events:none;display:none;overflow:hidden}
+body[data-v="0"] #wx{display:block}
+#wx svg{width:100%;height:100%;display:block}
+.dr{animation:dr 1.5s linear infinite}@keyframes dr{0%{transform:translate(0,-6px);opacity:0}20%{opacity:.85}100%{transform:translate(-10px,70px);opacity:0}}
+.fl{animation:fl 4s ease-in-out infinite}@keyframes fl{0%{transform:translate(0,-6px);opacity:0}20%{opacity:.8}100%{transform:translate(8px,80px);opacity:0}}
+.tw{animation:tw 3.5s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.dr,.fl,.tw{animation:none}}
+
+.mini-h{display:flex;justify-content:space-between;align-items:center;margin-top:22px;margin-bottom:4px;font:500 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--mute)}
+#mi-re{background:none;color:var(--mute);font-size:17px;padding:2px 6px;cursor:pointer;line-height:1}
+.mi{display:flex;align-items:center;gap:8px;width:100%;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);font-size:15px}
+#mini .mi:last-child{border-bottom:1px solid var(--line)}
+.mi-main{flex:1;display:flex;align-items:center;gap:12px;text-align:left;background:none;padding:0;color:inherit;font:inherit;min-width:0}
+.mi .ck{flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid #c0cfc8;display:grid;place-items:center;font-size:11px;color:#fff;font-style:normal}
+.mi.on .ck{background:var(--g);border-color:var(--g)}
+.mi .mt{flex:1;line-height:1.3}
+.mi.on .mt{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(125,138,133,.5)}
+.mi .mc{flex:none;font:500 9px 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;max-width:96px;text-align:right;line-height:1.15}
+.mi-star{flex:none;background:none;color:var(--mute);font-size:16px;line-height:1;padding:4px 2px 4px 4px;opacity:.55;transition:transform .15s,color .15s,opacity .15s}
+.mi-star:hover{opacity:.9}
+.mi-star.on{color:var(--w);opacity:1;transform:scale(1.12)}
+@media(prefers-color-scheme:dark){.mi .ck{border-color:rgba(255,255,255,.3)}}
+.home{font-size:28px}
+.hstats{margin-top:18px}
+#sheet{height:min(48vh,440px)}
+body[data-v="0"] main{padding-bottom:calc(min(48vh,440px) + 30px)}
+
+.chip.z{background:transparent;border:1px solid var(--line);color:var(--mute)}
+.sg{display:flex;gap:8px;height:130px}.sg>div{flex:1;display:flex;flex-direction:column;min-width:0}
+.sg .u{flex:1;display:flex;align-items:flex-end}.sg .dn{flex:1;display:flex;align-items:flex-start}
+.sg i{display:block;width:100%;border-radius:5px;min-height:2px}
+.sg .u i{background:var(--r);opacity:.85}.sg .dn i{background:var(--g);opacity:.85}
+.sg .ax{height:1px;background:var(--line)}
+
+/* ACTION BUTTONS BELOW JOURNAL & MODALS */
+.act-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.act-btn{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink);transition:transform .15s,border-color .2s,background .2s}
+.act-btn:active{transform:scale(.98)}
+.act-btn.sun{border-color:var(--w);background:var(--ws)}
+.act-btn.active{border-color:var(--g);background:var(--gs)}
+.act-btn .at{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:5px}
+.act-btn .as{font:500 10px 'JetBrains Mono',monospace;color:var(--mute);line-height:1.25}
+.sun-rem{background:var(--ws);border:1px solid var(--w);border-radius:14px;padding:8px 11px;margin-top:10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.sun-rem b{color:var(--w)}
+.modal-bg{position:fixed;inset:0;z-index:60;background:rgba(20,28,25,.48);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex;animation:fadeOv .2s ease}
+.modal-card{width:min(440px,100%);max-height:86vh;overflow-y:auto;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;padding:20px 18px calc(26px + env(safe-area-inset-bottom,0px));border:1px solid var(--line);box-shadow:0 -12px 40px rgba(0,0,0,.22)}
+.modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.modal-x{background:var(--card);border:1px solid var(--line);color:var(--ink);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.rst-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rst-item:last-child{border-bottom:1px solid var(--line)}
+.rst-chk{flex:1;display:flex;align-items:center;gap:10px;background:none;color:var(--ink);text-align:left;padding:0;font:inherit}
+.rst-chk .ck{flex:none;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-size:11px;color:#fff}
+.rst-item.on .ck{background:var(--g);border-color:var(--g)}
+.rst-item.on span{color:var(--mute);text-decoration:line-through}
+.rst-del{background:none;color:var(--mute);font-size:16px;padding:4px 6px;opacity:.65}
+.rst-del:hover{opacity:1;color:var(--r)}
+.stat-pill{display:inline-flex;align-items:center;gap:6px;background:var(--gs);color:var(--g);border-radius:99px;padding:4px 10px;font:500 11px 'JetBrains Mono',monospace;margin:4px 6px 0 0}
+.stat-pill.r{background:var(--rs);color:var(--r)}
+.stat-pill.w{background:var(--ws);color:var(--w)}
+.mic-btn{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--ink);font-size:18px;display:grid;place-items:center;transition:transform .15s,background .2s,border-color .2s}
+.mic-btn:active{transform:scale(.95)}
+.mic-btn.rec{background:var(--r);color:#fff;border-color:var(--r);animation:micp 1.2s ease-in-out infinite}
+.mic-btn.busy{opacity:.65;pointer-events:none}
+@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(227,170,162,.55)}50%{box-shadow:0 0 0 9px rgba(227,170,162,0)}}
+input[type=password]{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;background:rgba(255,255,255,.5);color:var(--ink);outline:none}
+@media(prefers-color-scheme:dark){input[type=password]{background:rgba(255,255,255,.08)}}
+</style>
+</head>
+<body data-v="0">
+<div id="wx" aria-hidden="true"></div>
+<main>
+<div class="dayrow"><div id="date" class="dt"></div><div class="pill" id="dev-badge" style="display:none;background:var(--ls);color:var(--l);border-color:var(--l);font-weight:600;font-size:11.5px">DEV</div></div>
+<section class="view on" id="v0">
+<div class="home" id="home"></div>
+<div class="mini-h"><span>MICI LUCRURI · AZI<button class="tip" data-tip="Idei mici adunate din ce spun oamenii pe Reddit că îi ajută (depresie, apatie, wellness, bucurii, True Solo Yourself), alese după energy score-ul tău. Pune ☆ pe ce îți place ca să revină mai des, parafrazat și proaspăt.">i</button></span><button id="mi-re" aria-label="Alte idei">↻</button></div>
+<div id="mini"></div>
+<div class="hstats" id="hstats"></div>
+</section>
+<section class="view" id="v1" style="padding-top:18px">
+<div class="card"><div class="st" style="margin-bottom:2px">Energie pe zi<button class="tip" data-tip="Cât de bine ai stat energetic în fiecare zi, din jurnal.">i</button></div><div class="bar" id="bars"></div><div class="bl" id="bl"></div></div>
+<div class="card"><div class="st" style="margin-bottom:8px">Semnale de burnout · pe zile<button class="tip" data-tip="Sus: cuvinte de oboseală din jurnal. Jos: acțiuni de refacere (somn, pauză, aer, apă, oameni, respirație, „Mici lucruri” bifate, Reset Day).">i</button></div><div id="sig"></div></div>
+<div class="card"><div class="st" style="margin-bottom:10px">Semnal de oboseală · săptămâna<button class="tip" data-tip="Se adună din semnalele de oboseală pe care nu le-ai acoperit cu acțiuni de refacere. Scade când le faci sau aplici Reset Day / Duș-contrast. Se vede pe ultimele 7 zile.">i</button></div><div id="wk"></div></div>
+<h2>Cum te simți<button class="tip" data-tip="Harta oboselii pe scara 1–4. Linia verde punctată e opusul de care ai nevoie ca să te refaci.">i</button></h2>
+<div class="card"><svg id="rd" viewBox="0 0 320 330" width="100%"></svg></div>
+<div class="card rec" id="rec"></div>
+<div id="hist"></div>
+</section>
+
+<section class="view" id="v2">
+<h2 style="margin-top:6px">Odihnă</h2>
+
+<div class="card breath-trigger" id="open-breath-card" role="button" tabindex="0">
+<div class="mini-aura">[breathe]</div>
+<div class="st" style="font-size:20px" id="br-card-title">Sesiune de respirație · 3 min</div>
+<div class="lbl" id="br-card-sub" style="margin-top:4px">Inspiră 4s · Expiră 6.5s (fără pauze) · +6 pct energie</div>
+<div style="margin-top:14px"><span class="btn" style="display:inline-block;padding:10px 24px;font-size:14px">Apasă pentru a începe</span></div>
+</div>
+
+<div class="card">
+<div class="st" style="margin-bottom:10px">Configurează ritmul</div>
+<div class="preset-row">
+<button class="btn o on" id="mode-flow">Ritmic (+2.5s expir)</button>
+<button class="btn o" id="mode-478">Preset 4 – 7 – 8</button>
+</div>
+
+<div id="custom-inhale-box" class="ctrl-box">
+<div class="ctrl-head"><span>Timp inspirare</span><b id="inhale-val">4.0 sec</b></div>
+<input type="range" id="inhale-slider" min="2" max="10" step="0.5" value="4">
+<div class="lbl" id="auto-exhale-lbl">Expirare calculată automat: <b>6.5 sec</b> (fără pauză)</div>
+</div>
+
+<div id="preset-478-info" class="ctrl-box" style="display:none">
+<div class="st" style="font-size:14px">Tehnica 4 – 7 – 8</div>
+<div class="lbl" style="margin-top:3px">4s inspirare · 7s menținere · 8s expirare profundă. Calmează rapid sistemul nervos.</div>
+</div>
+
+<div class="ctrl-box">
+<div class="ctrl-head"><span>Durată totală sesiune</span><b id="dur-val">3 min</b></div>
+<input type="range" id="dur-slider" min="1" max="20" step="1" value="3">
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 2px">
+<div>
+<div class="st" style="font-size:14px">Sunet ambiental calm (online)</div>
+<div class="lbl">Audio relaxant de pe internet, modulare lină pe respirație</div>
+</div>
+<label class="switch"><input type="checkbox" id="br-sound" checked> Activ</label>
+</div>
+<div class="ctrl-box" style="margin:10px 0 0">
+<div class="ctrl-head"><span>Piesă calmă</span></div>
+<select id="br-track" style="width:100%;margin-bottom:10px">
+<option value="fluidscape">Fluidscape · Ambient synth, flaut & harpă</option>
+<option value="med1">Meditation Impromptu 01 · Pian calm</option>
+<option value="med2">Meditation Impromptu 02 · Pian lent</option>
+</select>
+<div class="ctrl-head"><span>Volum</span></div><input type="range" id="br-vol" min="10" max="100" value="55">
+<div class="lbl" style="font-size:11px;margin-top:2px">Audio CC BY 4.0 · Kevin MacLeod (incompetech.com)</div>
+</div>
+</div>
+</section>
+
+<section class="view" id="v3"><h2 style="margin-top:6px">Profil & Setări</h2>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div class="st">My Rest Type</div>
+<span class="badge" id="rt-badge">Necalculat</span>
+</div>
+<div class="lbl" id="rt-desc" style="margin:6px 0 12px"></div>
+<div id="quiz-box"></div>
+</div>
+
+<div class="card"><div class="st">Sensibilitate cuvinte</div><input type="range" id="sens" min="50" max="150" value="100"><div class="lbl" id="sv"></div></div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div class="st">Rambler · Dictare vocală</div>
+<span class="badge" id="ram-badge">Browser RO</span>
+</div>
+<div class="lbl" style="margin:6px 0 10px">Fără cheie folosește dictarea nativă Android/Chrome (<code>ro-RO</code>) cu curățare automată a ezitărilor. Opțional, adaugă cheia ta <b>Gemini API</b> (salvată strict local pe telefon) pentru transcriere AI inteligentă.</div>
+<div class="row" style="margin-top:0">
+<input type="password" id="gem-key" placeholder="Cheie Gemini API (opțional, locală)">
+<button class="btn s" id="gem-save">Salvează</button>
+<button class="btn o" id="gem-clear">Șterge</button>
+</div>
+</div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div class="st">Date locale & Backup</div>
+<span class="badge" id="store-badge">Local</span>
+</div>
+<div class="lbl" id="store-info" style="margin:6px 0 10px">Toate jurnalele și setările rămân doar în memoria telefonului.</div>
+<div class="row" style="margin-top:0;flex-wrap:wrap">
+<button class="btn s" id="exp-btn">Exportă backup (.json)</button>
+<button class="btn o" id="imp-btn">Importă backup</button>
+<input type="file" id="imp-file" accept=".json,application/json" hidden>
+</div>
+</div>
+
+<div class="card dev-card">
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="st" style="color:var(--l)">Dev</div><label class="switch"><input type="checkbox" id="dev-on"> Activ</label></div>
+<div id="dev-panel" style="display:none;margin-top:12px">
+<div class="row" style="justify-content:space-between"><span class="lbl">Vreme simulată</span><select id="dv-wx"><option value="auto">Reală</option><option value="clear">Soare</option><option value="partly">Parțial noros</option><option value="cloud">Noros</option><option value="rain">Ploaie</option><option value="storm">Furtună</option><option value="snow">Ninsoare</option><option value="fog">Ceață</option><option value="night">Noapte</option></select></div>
+<div class="lbl" style="margin:12px 0 8px">Săptămână simulată din jurnal (ultimele 6 zile)</div>
+<div class="row" style="margin-top:0;flex-wrap:wrap"><button class="btn o" id="sim-hard">Săptămână grea</button><button class="btn o" id="sim-good">Săptămână bună</button><button class="btn o" id="sim-clear">Șterge simularea</button></div>
+</div>
+</div>
+
+<div class="card"><div class="st" style="margin-bottom:8px">Zi nouă<button class="tip" data-tip="Șterge jurnalul de azi și pornește de la scorul de dimineață.">i</button></div><button class="btn s" id="rs">Resetează ziua</button></div>
+</section>
+</main>
+
+<!-- FULL SCREEN BREATHE VISUALIZER -->
+<div id="breathe-overlay">
+<div class="fs-top">
+<div class="fs-pill" id="fs-pattern-lbl">4s inspir · 6.5s expir</div>
+<button class="fs-pill" id="fs-sound-toggle" style="cursor:pointer">🔊 Sunet ON</button>
+</div>
+
+<div class="fs-stage">
+<div class="aura-halo" id="aura-halo"></div>
+<div class="aura-ring" id="aura-ring"></div>
+<div class="aura-core-text">
+<div class="aura-word" id="aura-word">[breathe]</div>
+<div class="aura-sub" id="aura-sub">pregătește-te</div>
+</div>
+</div>
+
+<div class="fs-bottom">
+<div class="fs-clock" id="fs-clock">03:00</div>
+<div class="fs-actions">
+<button class="fs-btn" id="fs-pause">Pauză</button>
+<button class="fs-btn sec" id="fs-stop">Încheie</button>
+</div>
+</div>
+</div>
+<audio id="br-audio" loop preload="none" playsinline></audio>
+
+<!-- MODAL: ONE DAY WEEK RESET -->
+<div class="modal-bg" id="reset-modal">
+<div class="modal-card">
+<div class="modal-hd">
+<div>
+<div class="st" style="font-size:20px">One Day Week Reset</div>
+<div class="lbl">Setul tău de reset total (duminica spre luni sau când ești epuizat)</div>
+</div>
+<button class="modal-x" id="close-reset" aria-label="Închide">×</button>
+</div>
+<div id="reset-stats" style="margin-bottom:10px"></div>
+<div class="row" style="margin-bottom:12px">
+<input type="text" id="reset-input" placeholder="Adaugă un pas de Reset Day…">
+<button class="btn s" id="reset-add" style="padding:10px 16px">Adaugă</button>
+</div>
+<div id="reset-list"></div>
+<div class="row" style="justify-content:space-between;margin-top:14px">
+<label class="switch" style="font-weight:500"><input type="checkbox" id="reset-sun-rem" checked> Reminder în fiecare duminică</label>
+</div>
+<div class="lbl" style="margin-top:8px;font-size:12px">Lista se salvează pentru toate zilele viitoare. Fiecare pas bifat azi îți dă <b>+5 energie</b> (max +25) și scade <b>-1 celulă</b> de oboseală săptămânală (max -5 celule).</div>
+</div>
+</div>
+
+<!-- MODAL: ALGORITMUL DUS-CONTRAST -->
+<div class="modal-bg" id="contrast-modal">
+<div class="modal-card">
+<div class="modal-hd">
+<div>
+<div class="st" style="font-size:20px">Algoritmul „Duș-contrast”</div>
+<div class="lbl">Ceva greu acum pentru calm, confort și încredere după</div>
+</div>
+<button class="modal-x" id="close-contrast" aria-label="Închide">×</button>
+</div>
+<div id="contrast-status" style="margin-bottom:12px"></div>
+<div class="ctrl-box">
+<div class="ctrl-head"><span>Marele task (inclusiv „nimic / boredom”)</span><button class="btn o" id="cx-shuffle" style="padding:4px 10px;font-size:11px">↻ Propune</button></div>
+<input type="text" id="cx-task" placeholder="Ex: 20 min fără telefon, absolut nimic…">
+<div class="ctrl-head" style="margin-top:10px"><span>Recompensa de după (dacă e prea mult stres)</span><button class="btn o" id="cx-rew-shuffle" style="padding:4px 10px;font-size:11px">↻ Altă recompensă</button></div>
+<input type="text" id="cx-reward" placeholder="Ex: Ceai cald + 20 min serial preferat…">
+</div>
+<div id="contrast-actions"></div>
+</div>
+</div>
+
+<div id="sheet"><div class="sh-dots"><i class="on"></i><i></i></div>
+<div id="sh-track">
+<div class="sh-p"><div class="st" style="font-size:17px">Ce ai făcut azi?<button class="tip" data-tip="Scrie liber, ca într-un mic jurnal. Detectez starea, oboseala mascată și repetițiile.">i</button></div><div style="height:8px"></div>
+<textarea id="tx" placeholder="Câteva cuvinte…"></textarea>
+<div id="chips"></div>
+<div class="alert-box" id="rep-alert"></div>
+<div class="row"><input type="time" id="tm"><button type="button" class="mic-btn" id="mic-btn" title="Dictare vocală (Rambler)" aria-label="Dictare vocală">🎙️</button><button class="btn" id="save">Salvează în jurnal</button></div>
+<div class="hint" id="mic-status" style="display:none"></div>
+<div class="hint" id="jl"></div>
+<div id="sun-reminder"></div>
+<div class="act-grid">
+<button type="button" class="act-btn" id="btn-reset"><span class="at">🌿 One Day Week Reset</span><span class="as" id="btn-reset-sub">Lista ta de reset total</span></button>
+<button type="button" class="act-btn" id="btn-contrast"><span class="at">🚿 Duș-contrast</span><span class="as" id="btn-contrast-sub">Task greu + recompensă</span></button>
+</div>
+</div>
+<div class="sh-p"><div class="score">
+<div>
+<div class="lbl">Energy score</div>
+<div class="big"><span id="sc">0</span><span> / 100</span></div>
+<div id="dl"></div>
+<span id="bo-val" hidden></span>
+</div>
+<div style="text-align:center">
+<svg width="108" height="108" viewBox="0 0 108 108">
+<circle cx="54" cy="54" r="43" fill="none" stroke="var(--gs)" stroke-width="8"/>
+<circle id="ring" cx="54" cy="54" r="43" fill="none" stroke="var(--g)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 54 54)" stroke-dasharray="270.18" stroke-dashoffset="270.18" style="transition:stroke-dashoffset .8s"/>
+<circle cx="54" cy="54" r="32" fill="none" stroke="var(--rs)" stroke-width="7"/>
+<circle id="bo-ring" cx="54" cy="54" r="32" fill="none" stroke="var(--r)" stroke-width="7" stroke-linecap="round" transform="rotate(-90 54 54)" stroke-dasharray="201.06" stroke-dashoffset="201.06" style="transition:stroke-dashoffset .8s"/>
+<text x="54" y="59" text-anchor="middle" font-size="16" fill="var(--g)">⚡</text>
+</svg>
+<div class="st" id="mood" style="font-size:14px"></div>
+</div>
+</div>
+<div class="alert-box danger" id="burnout-alert"></div>
+<div id="seg-e"></div></div>
+</div></div>
+<div id="tipbox"></div>
+<nav><div class="pl" id="pl"></div>
+<button class="on" data-v="0"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Azi</button>
+<button data-v="1"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-6"/></svg>Evoluție</button>
+<button data-v="2"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg>Odihnă</button>
+<button data-v="3"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>Profil</button></nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const ls={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const TYPES=[
+  ['fizica','Fizică','senzoriala'],
+  ['mentala','Mentală','fizica'],
+  ['emotionala','Emoțională','spirituala'],
+  ['sociala','Socială','senzoriala'],
+  ['senzoriala','Senzorială','fizica'],
+  ['creativa','Creativă','fizica'],
+  ['spirituala','Spirituală','creativa']
+];
+const NM=Object.fromEntries(TYPES.map(t=>[t[0],t[1]]));
+
+// Lexicon semantic: `e` = impact energetic direct; `drain` = consum real; `t` = încărcare pe heptagon
+const LEX=[
+  {s:['nedormit','somnoros','epuiz','extenuat','sleit','obosit','istovit','ametit','varsat','lesinat','rupt','terminat','vlaga','moleseal','cascat'],e:-8,t:{fizica:1.4,mentala:1.2},cat:'epuizare',alert:true},
+  {s:['dureri','durere','migren','cefalee','tensiun','intepat','spate','ochi$','ustur'],e:-7,t:{fizica:1.5,senzoriala:1.2},cat:'simptom',alert:true},
+  {s:['irit','enerv','nervi','nervos','stres','stress','neplacer','neplacut','agitat','tensionat','suprasolicit','coplesit','sufocat','saturat','scarb','ura$','urasc','detest','groaznic','oribil','nasol','prost$','proasta'],e:-7,t:{emotionala:2.0,mentala:1.0},cat:'iritare',alert:true},
+  {s:['prea mult','nonstop','non stop','fara pauza','maraton','supraplin','haos','aglomerat','deadline','urgent','presiune'],e:-6,t:{mentala:1.8,senzoriala:1.2},cat:'suprasarcina',alert:true},
+  {s:['dorm','somn','siest','adorm','odihnit'],e:9,cat:'pozitiv',act:true},
+  {s:['odihn','relax','pauza','pauze','respir','medit','stretch','linist','calm','senin','impacat'],e:6,cat:'pozitiv',act:true},
+  {s:['plimb','natura','soare','padure','parc','aer curat','mare','munte'],e:7,cat:'pozitiv',act:true},
+  {s:['ras','rad$','amuz','fericit','bucur','energic','motivat','entuziasm','multumit','recunoscat','mandru','inspirat','super','minunat','excelent','grozav','bine$'],e:7,cat:'pozitiv'},
+  {s:['dus','baie','citit','citesc','ceai','apa$','masaj','sauna'],e:4,cat:'pozitiv',act:true},
+  {s:['mancat','pranz','cina','mic dejun','sanatos','fructe'],e:3,cat:'pozitiv',act:true},
+  {s:['prieten','familie','iubit','iubita','coleg','povestit','vizit','cafea cu'],e:4,t:{sociala:1.1},cat:'social',act:true},
+  {s:['intalnir','petrec','eveniment','invitat','nunta','party','multime'],e:-1,t:{sociala:2.0},cat:'social'},
+  {s:['alerg','antren','sport','sala$','ridic','carat','curat','bicicl','inot','drum','mutat','construi','volei','meci'],drain:3.2,t:{fizica:2.4},cat:'activ'},
+  {s:['montaj','montat','render','edit','filmare','filmat','color'],drain:4.5,t:{mentala:2.2,senzoriala:1.6,creativa:1.5},cat:'intelectual'},
+  {s:['sedint','meeting','call$','apel','client','prezent','negoci'],drain:4.2,t:{mentala:1.4,sociala:2.4},cat:'social'},
+  {s:['lucr','cod$','codat','program','studi','invat','analiz','document','calcul','email','mail$','problem','concentr','planific','decizi','factur','bug','proiect','examen','curs'],drain:3.6,t:{mentala:2.4},cat:'intelectual'},
+  {s:['cert','cearta','plans','trist','anxi','griji','vina','dezam','furi','suparat','conflict','dor$','frustr','panic','singuratat','jena'],e:-6,t:{emotionala:2.4},cat:'iritare',alert:true},
+  {s:['ecran','telefon','zgomot','trafic','scroll','reels','tiktok','youtube','netflix','calculator','laptop','metrou','lumini','claxon','notific'],drain:3.4,t:{senzoriala:2.4},cat:'senzorial'},
+  {s:['creat','scris','desen','design','idei','brainstorm','concept','postar','scenariu','content','improviz','compus'],e:1,drain:3.2,t:{creativa:2.3,mentala:1.0},cat:'intelectual'},
+  {s:['nesemnif','absurd','rutin','monoton','pierdut','deconect','demotiv','fara rost','zadarnic','gol$','plictis','apatic','apatie','indiferent','pustiu'],e:-6,t:{spirituala:2.6},cat:'apatie',alert:true}
+];
+
+const BOOST=['foarte','prea','extrem','mult','multe','ore','orele','toata','tot','intens','non','zeci','mereu','iar','iarasi','continuu'];
+const NEG=['nu','n','fara','niciun','deloc','nici'];
+const norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const BASE=65;
+
+function analyze(text,sens,historyEntries=[]){
+  const raw=norm(text);
+  const w=raw.split(/[^a-z0-9]+/).filter(Boolean);
+  let delta=0,loads={},chips=[],catCounts={},acts=0;
+
+  const phrases=[
+    {p:'prea mult',e:-6,t:{mentala:1.6,emotionala:1.2},cat:'suprasarcina',alert:true},
+    {p:'fara rost',e:-6,t:{spirituala:2.2},cat:'apatie',alert:true},
+    {p:'dureri de cap',e:-8,t:{fizica:1.4,senzoriala:1.4},cat:'simptom',alert:true},
+    {p:'ma irita',e:-7,t:{emotionala:2.0},cat:'iritare',alert:true},
+    {p:'ma enervez',e:-7,t:{emotionala:2.0},cat:'iritare',alert:true}
+  ];
+  phrases.forEach(ph=>{
+    const matches=raw.split(ph.p).length-1;
+    if(matches>0){
+      const mult=matches>1?1.35:1;
+      delta+=ph.e*matches*mult*sens;
+      for(const k in ph.t)loads[k]=(loads[k]||0)+ph.t[k]*matches;
+      catCounts[ph.cat]=(catCounts[ph.cat]||0)+matches;
+      chips.push({w:ph.p+(matches>1?` ×${matches}`:''),e:Math.round(ph.e*matches*sens*10)/10,alert:true});
+    }
+  });
+
+  w.forEach((tok,i)=>{
+    const en=LEX.find(en=>en.s.some(s=>s.endsWith('$')?tok===s.slice(0,-1):tok.startsWith(s)));
+    if(!en)return;
+    const prev=w.slice(Math.max(0,i-2),i);
+    const next=w[i+1];
+    const neg=NEG.some(n=>prev.includes(n));
+    const hasBoost=[...prev,next].some(x=>BOOST.includes(x));
+    const bo=hasBoost?1.5:1;
+
+    let e=en.e||0;
+    let maskedFatigue=false;
+
+    if(neg){
+      e=en.drain?1:-e;
+    }else{
+      if(en.drain)e-=en.drain;
+      if(en.t){
+        for(const k in en.t)loads[k]=(loads[k]||0)+en.t[k]*bo;
+      }
+      if(hasBoost && (en.cat==='intelectual'||en.cat==='activ')){
+        maskedFatigue=true;
+        e-=3;
+        catCounts['suprasarcina']=(catCounts['suprasarcina']||0)+1;
+      }
+    }
+
+    if(en.alert && !neg){
+      catCounts[en.cat]=(catCounts[en.cat]||0)+1;
+    }
+
+    e=Math.round(e*bo*sens*10)/10;
+    delta+=e;
+    if(!neg&&en.act)acts++;
+    chips.push({w:tok,e,alert:(en.alert&&!neg)||maskedFatigue,act:!neg&&!!en.act});
+  });
+
+  const allText=norm([text,...historyEntries.map(x=>x.text||'')].join(' '));
+  const themes=[
+    {name:'iritare & nervi',keys:['irit','enerv','nervi','nervos','furi','suparat','frustr'],msg:'Repeți des cuvinte legate de iritare și nervi. Adesea nu e doar oboseală de moment, ci un semn că porți ceva mai profund pe suflet sau ai acumulat tensiune cronică.'},
+    {name:'epuizare & dureri',keys:['obosit','epuiz','extenuat','durer','migren','nedormit','sleit'],msg:'Semnalele fizice și epuizarea se repetă insistent. Corpul îți cere oprire înainte de burnout.'},
+    {name:'apatie & lipsă de sens',keys:['apatic','apatie','gol','plictis','fara rost','demotiv','pierdut','rutin'],msg:'Apare un tipar de apatie sau deconectare. Ai nevoie de schimbare de mediu și stimulare nouă, nu doar de somn.'},
+    {name:'suprasolicitare',keys:['prea mult','stres','stress','deadline','lucr','montaj','ecran'],msg:'Volumul de muncă/ecrane este menționat repetat. Productivitatea ridicată ascunde aici o scădere abruptă a rezervelor.'}
+  ];
+
+  let triggeredTheme=null,maxHits=0;
+  themes.forEach(th=>{
+    let hits=0;
+    th.keys.forEach(k=>{const m=allText.match(new RegExp(k,'g'));if(m)hits+=m.length;});
+    if(hits>=2 && hits>maxHits){maxHits=hits;triggeredTheme={...th,hits};}
+  });
+
+  if(triggeredTheme)delta-=Math.round((triggeredTheme.hits-1)*3*sens);
+  return{delta:Math.round(delta),loads,chips,triggeredTheme,catCounts,signals:Object.values(catCounts).reduce((a,b)=>a+b,0),acts};
+}
+
+const REC={
+  fizica:{std:['🛋️','Odihnă fizică pasivă','Ai solicitat corpul. Dă-i opusul: întins, un somn scurt de 20 min sau stretching blând.','20 min'],act:['🧘','Mobility & respirație activă','Elongări lente și respirație diafragmatică pentru a elibera tensiunea musculară.','15 min']},
+  mentala:{std:['🌿','Pauză fără gândire','Creierul a procesat mult. Oprește analiza și lasă mintea să hoinărească 15 minute.','15 min'],act:['🏃','Opus activ: mișcare fizică sau lucru manual','Pentru munca intelectuală/stres cronic, pasivitatea nu oprește ruminația. Fă 20 min de mișcare alertă sau ceva cu mâinile.','20 min']},
+  emotionala:{std:['🫧','Descărcare emoțională liniștită','Ai purtat multe emoții. Scrie liber 5 min pe hârtie sau vorbește sincer cu cineva apropiat.','10 min'],act:['🥊','Opus activ: descărcare somatică','Stresul emoțional blocat se eliberează prin corp: mers alert, scuturat umerii sau duș contrastant.','15 min']},
+  sociala:{std:['🌙','Timp doar pentru tine','Ai fost mult printre oameni. Petrece 20 min singur, fără mesaje și fără apeluri.','20 min'],act:['🎧','Solitudine în mișcare','O plimbare solo cu căștile (sunete ambientale), schimbând complet decorul.','25 min']},
+  senzoriala:{std:['🕯️','Liniște și întuneric','Simțurile sunt supraîncărcate de ecrane și zgomot. Ochii închiși, fără sunet, 10 min.','10 min'],act:['🌲','Resetare naturală (fără ecrane)','Ieși afară să privești la distanță (orizont, copaci) pentru a relaxa sistemul nervos.','15 min']},
+  creativa:{std:['🎨','Inspirație pasivă','Ai produs mult. Acum doar consumă fără presiune: o carte, muzică sau o plimbare fără scop.','30 min'],act:['🎲','Opus neobișnuit: joacă fără miză','Când ești blocat creativ, fă ceva complet diferit de domeniul tău: gătește o rețetă nouă sau mergi pe un traseu necunoscut.','25 min']},
+  spirituala:{std:['✨','Conectare și sens','Simți golul rutinei. Notează 3 lucruri care contează cu adevărat pentru tine azi.','15 min'],act:['🧭','Micro-aventură neobișnuită','Apatia și rutina se vindecă prin noutate: vizitează un loc nou în oraș sau schimbă complet programul serii.','30 min']}
+};
+const BAL=['🍃','Echilibru bun','Nicio oboseală dominantă azi. Păstrează ritmul și ia o micro-pauză de 5 minute între sarcini.','5 min'];
+
+const QUIZ=[
+  {q:'După o zi grea la calculator sau studii, ce te face să te simți cel mai bine?',opts:[{t:'Sport intens / alergare / mișcare',v:'activ'},{t:'Tăvălit pe jos / întins în liniște totală',v:'pasiv'},{t:'Ceva nou: plimbare într-un loc necunoscut',v:'noutate'}]},
+  {q:'Când ești iritat sau stresat, cum îți revii cel mai repede?',opts:[{t:'Îmi consum energia fizic',v:'activ'},{t:'Mă izolez de zgomot și ecrane',v:'pasiv'},{t:'Fac ceva manual / creativ fără presiune',v:'noutate'}]},
+  {q:'Ce simți după 1 oră de stat pe telefon în pat?',opts:[{t:'Mai obosit, am nevoie să mă mișc',v:'activ'},{t:'E bine, dacă e liniște și întuneric',v:'pasiv'},{t:'Plictisit, vreau să schimb decorul',v:'noutate'}]}
+];
+const REST_PROFILES={
+  activ:{name:'Active Recharger',desc:'Te încarci prin mișcare și opus activ. Pentru tine, statul degeaba când ești stresat mental amplifică oboseala.'},
+  pasiv:{name:'Deep Restorer',desc:'Te încarci prin liniște, întuneric și deconectare senzorială completă („tăvălit pe jos” și zero stimuli).'},
+  noutate:{name:'Novelty Seeker',desc:'Te încarci prin schimbarea decorului și activități neobișnuite care rup rutina mentală.'}
+};
+
+const now=new Date(),key=d=>d.toISOString().slice(0,10);
+const today=key(now),yest=key(new Date(now-864e5));
+let sens=(ls.g('ritm:sens')||100)/100;
+let day=ls.g('ritm:d:'+today)||{entries:[]};
+let restType=ls.g('ritm:restType')||null;
+let quizAns=ls.g('ritm:quizAns')||{};
+let dev=ls.g('ritm:dev')||{on:false};
+
+$('#date').textContent=now.toLocaleDateString('ro-RO',{day:'numeric',month:'long'});
+const pad=n=>String(n).padStart(2,'0');
+$('#tm').value=pad(now.getHours())+':'+pad(now.getMinutes());
+const mins=v=>{const[a,b]=v.split(':').map(Number);return a*60+b};
+const fmt=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const sigmoid=z=>1/(1+Math.exp(-z));
+
+function toLevel4(rawVal){
+  const v=rawVal||0;
+  if(v<=0)return 0.85;
+  return clamp(1+(v/5.5)*3,0.85,4);
+}
+
+// ============================================================================
+// ONE DAY WEEK RESET & DUȘ-CONTRAST STATE
+// ============================================================================
+const DEFAULT_RESET=[
+  {id:'r1',text:'Schimb lenjeria de pat și aerisesc bine camera'},
+  {id:'r2',text:'Duș lung cald + haine curate și comode'},
+  {id:'r3',text:'Strâng haosul vizual de pe birou / din cameră'},
+  {id:'r4',text:'Pregătesc ceva simplu pentru luni dimineață'},
+  {id:'r5',text:'Notez maxim 3 priorități calme pentru săptămâna nouă'},
+  {id:'r6',text:'O oră fără ecrane înainte de somn'}
+];
+let resetItems=ls.g('ritm:resetItems')||DEFAULT_RESET;
+let resetDone=ls.g('ritm:resetDone:'+today)||[];
+let resetSunRem=ls.g('ritm:resetSunRem');if(resetSunRem===null)resetSunRem=true;
+
+const CONTRAST_TASKS=[
+  'Nimic absolut (Boredom): 20 min fără telefon, fără muzică, fără citit — doar stai cu tine',
+  'Boredom conștient: 15 min privești pe fereastră sau tavanul, fără să faci absolut nimic',
+  'Duș contrastant real (cald -> 45s rece) cu respirație lentă',
+  'Conversația sau mesajul dificil pe care îl tot amâni (15 min)',
+  'Atacă cea mai neplăcută sarcină de pe listă (25 min fără distrageri)',
+  '20 min mers alert afară fără căști și fără telefon',
+  'Curăță un lucru amânat de săptămâni întregi (20 min)'
+];
+const CONTRAST_REWARDS=[
+  'Ceai cald + 20 min dintr-un serial sau muzică, fără vinovăție',
+  'Duș cald relaxant + 15 min întins în liniște',
+  'Gustarea preferată savurată încet, fără ecrane',
+  'O plimbare lentă cu playlistul tău preferat',
+  '20 min lectură sau joc solo relaxant'
+];
+let contrastDay=ls.g('ritm:contrast:'+today)||null;
+
+function resetStats(rd=resetDone){
+  const cnt=rd.length;
+  return{cnt,energy:Math.min(25,cnt*5),cells:Math.min(5,cnt)};
+}
+function contrastImpact(c=contrastDay){
+  if(!c||!c.done)return{energy:0,cells:0};
+  const baseE=c.feeling==='stressed'?-15:-12;
+  const rewE=c.rewardTaken?6:0;
+  let cells=0;
+  if(c.feeling==='good')cells=-2;
+  else if(c.feeling==='stressed')cells=c.rewardTaken?-1:1;
+  return{energy:baseE+rewE,cells};
+}
+
+// ============================================================================
+// ALGORITM TEXT: semnale de oboseală, acțiuni de refacere, semnal săptămânal
+// ============================================================================
+const segBar=(p,tk=true,c='122,176,146')=>{const f=clamp(p,0,100)/4;return(tk?'<div class="seg-t">'+[0,25,50,75,100].map(n=>`<span>${n}</span>`).join('')+'</div>':'')+'<div class="seg">'+Array.from({length:25},(_,i)=>`<i style="${i<f?`background:rgba(${c},${i>f-4?(.3+.7*(f-i)/4).toFixed(2):1})`:''}"></i>`).join('')+'</div>'};
+const isBr=t=>(t||'').startsWith('Respirație ghidată');
+
+function textSig(entries,live){
+  let sig=0,act=0;
+  const add=txt=>{if(isBr(txt)){act+=2;return}const a=analyze(txt,1,[]);sig+=a.signals;act+=a.acts};
+  entries.forEach(e=>add(e.text||''));
+  if(live)add(live);
+  return{sig,act};
+}
+
+function daySig(k){
+  const rec=k===today?{entries:day.entries}:ls.g('ritm:d:'+k);
+  const done=(k===today?miDone:(ls.g('ritm:done:'+k)||[])).length;
+  const rDone=(k===today?resetDone:(ls.g('ritm:resetDone:'+k)||[])).length;
+  const cx=k===today?contrastDay:ls.g('ritm:contrast:'+k);
+  if(!rec&&!done&&!rDone&&!(cx&&cx.done))return null;
+  const live=k===today?$('#tx').value.trim():'';
+  const t=textSig((rec&&rec.entries)||[],live);
+  let sig=t.sig,act=t.act+done*2+rDone*1.5;
+  if(cx&&cx.done){
+    if(cx.feeling==='good'||cx.rewardTaken)act+=2;
+    else if(cx.feeling==='stressed')sig+=1;
+  }
+  return{sig,act,carry:Math.max(0,sig-act*1.2),rDone,cx,has:!!(((rec&&rec.entries)||[]).length||live||done||rDone||(cx&&cx.done))};
+}
+
+function weeklyFatigue(from=0){
+  let W=0,cellAdj=0;
+  for(let i=from;i<7;i++){
+    const d=daySig(key(new Date(now-i*864e5)));
+    if(!d)continue;
+    const decay=Math.pow(.88,i);
+    W+=d.carry*decay;
+    if(d.rDone)cellAdj-=Math.min(5,d.rDone)*4*decay;
+    if(d.cx&&d.cx.done){
+      if(d.cx.feeling==='good')cellAdj-=8*decay;
+      else if(d.cx.feeling==='stressed')cellAdj+=(d.cx.rewardTaken?-4:4)*decay;
+    }
+  }
+  const base=100*(1-Math.exp(-W/7));
+  return Math.round(clamp(base+cellAdj,0,100));
+}
+
+function state(){
+  const d=analyze($('#tx').value,sens,day.entries);
+  const drag=Math.min(10,Math.round(weeklyFatigue(1)*.1));
+  const startBase=BASE-drag;
+  let s=startBase,loads={};
+  [...day.entries].sort((a,b)=>a.t-b.t).forEach(e=>{
+    s=clamp(s+e.delta,5,100);
+    for(const k in e.loads)loads[k]=(loads[k]||0)+e.loads[k];
+  });
+  const bonus=Math.min(9,miDone.length*3);
+  const rst=resetStats();
+  const cx=contrastImpact();
+  s=clamp(s+bonus+rst.energy+cx.energy,5,100);
+  const saved=s;
+  if($('#tx').value.trim()){
+    s=clamp(s+d.delta,5,100);
+    for(const k in d.loads)loads[k]=(loads[k]||0)+d.loads[k];
+  }
+  return{d,s,saved,loads,burnout:weeklyFatigue(0),startBase};
+}
+
+function render(){
+  const{d,s,loads,burnout,startBase}=state();
+  $('#sc').textContent=s;
+  $('#seg-e').innerHTML=`<div class="seg-l">ENERGIE · ${s}/100</div>${segBar(s)}<div class="seg-l">SEMNAL DE OBOSEALĂ · SĂPTĂMÂNA · ${burnout}%</div>${segBar(burnout,false,'201,143,134')}`;
+  $('#ring').style.strokeDashoffset=270.18*(1-s/100);
+  $('#ring').style.stroke=s<=32?'var(--r)':'var(--g)';
+  $('#bo-val').textContent=burnout+'%';
+  $('#bo-ring').style.strokeDashoffset=201.06*(1-burnout/100);
+
+  const boBox=$('#burnout-alert');
+  if(burnout>=50){
+    const actionTip=restType==='activ'
+      ?'Fă 20 min de mișcare fizică alertă fără telefon + o sesiune de respirație în Odihnă.'
+      :restType==='noutate'
+      ?'Schimbă decorul (plimbare pe un traseu nou fără ecrane) + 5 min respirație ritmică.'
+      :'Oprește ecranele 30 min, fă o sesiune de respirație în tab-ul Odihnă sau apasă One Day Week Reset.';
+    boBox.innerHTML=`<b>🌿 Încarcă-te puțin</b>Se adună oboseală săptămâna asta. ${actionTip}`;
+    boBox.classList.add('show');
+  }else boBox.classList.remove('show');
+
+  $('#mood').textContent=s>=75?'În ritmul tău':s>=50?'Energie medie':s>=32?'Încetinit':'Ultra obosit';
+  const y=ls.g('ritm:d:'+yest),ys=y&&y.final;
+  $('#dl').innerHTML=ys!=null
+    ?`<span class="chip ${s<ys?'n':''}">${s>=ys?'↗ +':'↘ '}${s-ys} față de ieri</span>`
+    :`<span class="chip ${s<startBase?'n':''}">${s>=startBase?'↗ +':'↘ '}${s-startBase} față de start (${startBase})</span>`;
+
+  $('#chips').innerHTML=d.chips.slice(0,10).map(c=>`<span class="chip ${c.alert?'n':c.e>0?'':'z'}">${c.e>0?'+':''}${c.e} ${c.w}${c.alert?' ⚠️':c.act?' ✓':''}</span>`).join('');
+
+  const repBox=$('#rep-alert');
+  if(d.triggeredTheme){
+    repBox.innerHTML=`<b>⚠️ Tipar repetitiv (${d.triggeredTheme.name} · ×${d.triggeredTheme.hits})</b>${d.triggeredTheme.msg}`;
+    repBox.classList.add('show');
+  }else repBox.classList.remove('show');
+
+  const sg=daySig(today)||{sig:0,act:0};
+  $('#jl').textContent=`${sg.sig} ${sg.sig==1?'semnal':'semnale'} · ${sg.act} ${sg.act==1?'acțiune':'acțiuni'} de refacere azi`;
+  syncActionButtons(s);
+  radar(loads,y&&y.loads);
+  recommend(loads);renderHome(s,burnout);
+}
+
+function syncActionButtons(s){
+  const isSunday=now.getDay()===0;
+  const rs=resetStats();
+  const rb=$('#btn-reset'),rsub=$('#btn-reset-sub');
+  rb.classList.toggle('active',rs.cnt>0);
+  rb.classList.toggle('sun',isSunday&&rs.cnt===0);
+  rsub.textContent=rs.cnt>0
+    ?`${rs.cnt} bifate · +${rs.energy}E / -${rs.cells} cel.`
+    :(isSunday?'Duminică · Reminder Reset':'Lista ta de reset total');
+
+  const rem=$('#sun-reminder');
+  if(isSunday&&resetSunRem&&rs.cnt===0){
+    rem.innerHTML=`<div class="sun-rem" id="open-sun-rem"><span><b>🗓️ Duminică</b> · Azi e ziua pentru One Day Week Reset</span><span>Deschide →</span></div>`;
+  }else rem.innerHTML='';
+
+  const cb=$('#btn-contrast'),csub=$('#btn-contrast-sub');
+  cb.classList.toggle('active',!!(contrastDay&&contrastDay.done));
+  if(contrastDay&&contrastDay.done){
+    const imp=contrastImpact();
+    csub.textContent=`${imp.energy}E · ${imp.cells<=0?imp.cells:'+'+imp.cells} cel.${contrastDay.rewardTaken?' · ✓ recompensă':''}`;
+  }else{
+    csub.textContent=s>=65?'Energie sus · bun pentru provocare':'Include și „nimic / boredom”';
+  }
+}
+
+function evo(){
+  const days=[];
+  for(let i=6;i>=0;i--){const dt=new Date(now-i*864e5),k=key(dt),st=i==0?state():null;days.push({k,dt,x:i==0?{final:st.s,loads:st.loads}:ls.g('ritm:d:'+k),sg:daySig(k)})}
+  $('#bars').innerHTML=days.map(d=>`<div style="height:${d.x&&d.x.final!=null?d.x.final*1.05:4}px">${d.x&&d.x.final!=null?`<span>${d.x.final}</span>`:''}</div>`).join('');
+  $('#bl').innerHTML=days.map(d=>`<span>${d.dt.toLocaleDateString('ro-RO',{weekday:'short'})}</span>`).join('');
+  $('#sig').innerHTML='<div class="sg">'+days.map(d=>{const g=d.sg||{sig:0,act:0,carry:0};
+    return`<div title="${g.sig} semnale · ${g.act} acțiuni"><div class="u"><i style="height:${Math.min(58,g.sig*9)}px"></i></div><div class="ax"></div><div class="dn"><i style="height:${Math.min(58,g.act*9)}px"></i></div></div>`}).join('')+'</div><div class="bl">'+days.map(d=>`<span>${d.dt.toLocaleDateString('ro-RO',{weekday:'short'})}</span>`).join('')+'</div>';
+  const b=weeklyFatigue(0);
+  $('#wk').innerHTML=segBar(b,false,'201,143,134')+`<div class="lbl" style="margin-top:10px">${b<25?'Liniștit săptămâna asta.':b<50?'Semnale mici care se adună. O acțiune de refacere azi le oprește.':'Se adună oboseală. Fă ceva din „Mici lucruri” sau un Reset Day azi.'}</div>`;
+  $('#hist').innerHTML=days.slice().reverse().filter(d=>d.x&&d.x.final!=null).map(d=>{const dm=d.x.loads&&dominant(d.x.loads),g=d.sg||{sig:0,act:0};return`<div class="card" style="padding:14px"><div class="st">${d.dt.toLocaleDateString('ro-RO',{day:'numeric',month:'long'})} · ${d.x.final}/100</div><div class="lbl">${dm?'Oboseală dominantă: '+NM[dm].toLowerCase():'Fără oboseală dominantă'} · ${g.sig} semnale · ${g.act} acțiuni</div></div>`}).join('')||'<div class="lbl">Salvează prima intrare în jurnal ca să apară istoricul.</div>';
+}
+
+function simWeek(kind){
+  const H=['Zi de lucru nonstop, foarte obosit, dureri de cap și stres la deadline','Prea mult montaj și ecrane, epuizat, nervos','Nedormit, sleit, fără rost, doar scroll','Ședințe toată ziua, enervat, obosit'];
+  const G=['Plimbare în parc, am dormit bine, relaxat cu prieteni','Dimineață calmă, ceai, citit, mă simt bine și energic','Sală ușoară, mâncat sănătos, odihnit','Seară cu familia, duș cald, liniștit'];
+  for(let i=1;i<=6;i++){
+    const k=key(new Date(now-i*864e5)),hard=kind==='hard'?i!==5:i===5,txt=(hard?H:G)[i%4],a=analyze(txt,sens,[]);
+    ls.s('ritm:d:'+k,{entries:[{t:720,text:txt,delta:a.delta,loads:a.loads}],final:clamp(BASE+a.delta,5,100),loads:a.loads,sim:true});
+    ls.s('ritm:done:'+k,hard?[]:['1-0','1-1']);
+  }
+  render();evo();
+}
+function clearSim(){
+  for(let i=1;i<=6;i++){const k=key(new Date(now-i*864e5)),r=ls.g('ritm:d:'+k);if(r&&r.sim){try{localStorage.removeItem('ritm:d:'+k);localStorage.removeItem('ritm:done:'+k)}catch(e){}}}
+  render();evo();
+}
+
+function radar(l,yl){
+  const CX=160,CY=166,MAX_R=108;
+  const radForLvl=lvl=>{const c=clamp(lvl,0.6,4);return c<=1?MAX_R*0.28*c:MAX_R*(0.28+(c-1)/3*0.72);};
+  const pos=(i,lvl)=>{const a=(-90+i*360/7)*Math.PI/180,r=radForLvl(lvl);return[CX+Math.cos(a)*r,CY+Math.sin(a)*r];};
+  const poly=f=>TYPES.map((t,i)=>pos(i,f(t[0])).map(n=>n.toFixed(1)).join(',')).join(' ');
+  let h='';
+  [1,2,3,4].forEach(lvl=>{
+    const ptsStr=poly(()=>lvl);
+    h+=`<polygon points="${ptsStr}" fill="none" stroke="var(--line)" stroke-width="${lvl===4?1.4:1}" stroke-dasharray="${lvl===1?'2 2':'none'}"/>`;
+    const lp=pos(0,lvl);
+    h+=`<text x="${lp[0]+5}" y="${lp[1]+3}" font-size="9.5" font-weight="600" fill="var(--mute)" opacity=".85">${lvl}</text>`;
+  });
+  TYPES.forEach((t,i)=>{
+    const pOuter=pos(i,4),a=(-90+i*360/7)*Math.PI/180,labelR=MAX_R+26;
+    const lx=CX+Math.cos(a)*labelR,ly=CY+Math.sin(a)*labelR;
+    const curLvl=toLevel4(l[t[0]]),dispLvl=curLvl<1?1:Math.round(curLvl*10)/10,isHigh=curLvl>=2.6;
+    h+=`<line x1="${CX}" y1="${CY}" x2="${pOuter[0].toFixed(1)}" y2="${pOuter[1].toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`;
+    h+=`<text x="${lx.toFixed(1)}" y="${(ly-2).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="${isHigh?'600':'500'}" fill="${isHigh?'var(--ink)':'var(--mute)'}">${t[1]}</text>`;
+    h+=`<text x="${lx.toFixed(1)}" y="${(ly+10).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${isHigh?'var(--r)':'var(--mute)'}" opacity=".85">niv. ${dispLvl}</text>`;
+  });
+  if(yl)h+=`<polygon points="${poly(k=>toLevel4(yl[k]))}" fill="none" stroke="var(--l)" stroke-width="1.4" stroke-dasharray="2 4" opacity=".65"/>`;
+  const oppLoads={};
+  TYPES.forEach(t=>{oppLoads[t[2]]=(oppLoads[t[2]]||0)+(l[t[0]]||0)*0.9;});
+  if(Object.values(l).some(v=>v>0.15)){
+    h+=`<polygon points="${poly(k=>toLevel4(oppLoads[k]))}" fill="var(--g)" fill-opacity=".08" stroke="var(--g)" stroke-width="2" stroke-dasharray="4 4" opacity=".6"/>`;
+    TYPES.forEach((t,i)=>{const ov=oppLoads[t[0]]||0;if(ov>0.3){const op=pos(i,toLevel4(ov));h+=`<circle cx="${op[0].toFixed(1)}" cy="${op[1].toFixed(1)}" r="3.5" fill="var(--g)" opacity=".75"/>`;}});
+  }
+  const dm=dominant(l);
+  h+=`<polygon points="${poly(k=>toLevel4(l[k]))}" fill="var(--r)" fill-opacity=".18" stroke="var(--r)" stroke-width="2.4" stroke-linejoin="round"/>`;
+  TYPES.forEach((t,i)=>{
+    const lvl=toLevel4(l[t[0]]),p=pos(i,lvl),isDom=t[0]===dm,isActive=(l[t[0]]||0)>0;
+    h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${isDom?6.5:(isActive?4.8:3.8)}" fill="${isDom?'var(--r)':(isActive?'var(--r)':'var(--card)')}" stroke="${isDom?'#fff':'var(--r)'}" stroke-width="${isDom?2:1.8}"/>`;
+  });
+  $('#rd').innerHTML=h;
+}
+
+function dominant(l){let b=null,m=1.4;for(const k in l)if(l[k]>m){m=l[k];b=k}return b}
+
+function recommend(l){
+  const dm=dominant(l);
+  const useActive=restType==='activ' || restType==='noutate' || (restType!=='pasiv' && ((l.mentala||0)+(l.emotionala||0)+(l.senzoriala||0))>=3);
+  const getRec=k=>useActive?REC[k].act:REC[k].std;
+  const r=dm?getRec(dm):BAL;window._rec=r;window._dm=dm;
+  const rtLabel=restType?` · Stil: ${REST_PROFILES[restType].name}`:'';
+  const lvlDisp=dm?` · Nivel ${(Math.round(toLevel4(l[dm])*10)/10)}/4`:'';
+  $('#rec').innerHTML=`<div class="t">${dm?'Predomină oboseala '+NM[dm].toLowerCase()+lvlDisp+rtLabel:'Echilibru'+rtLabel}</div><div class="st" style="margin:6px 0 2px">${r[1]}</div><div class="lbl">${r[2]}</div>`;
+}
+
+// ============================================================================
+// ODIHNĂ: TIMER DE RESPIRAȚIE + SUNET CALM ONLINE (+ FALLBACK SILENȚIOS OFFLINE)
+// ============================================================================
+const TRACKS={
+  fluidscape:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Fluidscape.mp3',
+  med1:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3',
+  med2:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2002.mp3'
+};
+let brCfg=ls.g('ritm:brcfg')||{mode:'flow',inhale:4,hold:0,exhale:6.5,durMin:3,sound:true,vol:.55,track:'fluidscape'};
+if(brCfg.vol==null)brCfg.vol=.55;
+if(!brCfg.track||!TRACKS[brCfg.track])brCfg.track='fluidscape';
+
+let brState={open:false,running:false,paused:false,remSec:180,elapsedSec:0,raf:null,lastTs:0,cycleT:0};
+let audioCtx=null,aud=null,fbOsc=null;
+const brAudio=$('#br-audio');
+
+function syncBreathUI(){
+  const is478=brCfg.mode==='478';
+  $('#mode-flow').classList.toggle('on',!is478);
+  $('#mode-478').classList.toggle('on',is478);
+  $('#custom-inhale-box').style.display=is478?'none':'block';
+  $('#preset-478-info').style.display=is478?'block':'none';
+
+  if(is478){
+    brCfg.inhale=4;brCfg.hold=7;brCfg.exhale=8;
+  }else{
+    brCfg.hold=0;
+    brCfg.exhale=Math.round((brCfg.inhale+2.5)*10)/10;
+  }
+
+  $('#inhale-slider').value=brCfg.inhale;
+  $('#inhale-val').textContent=`${brCfg.inhale} sec`;
+  $('#auto-exhale-lbl').innerHTML=`Expirare calculată automat: <b>${brCfg.exhale} sec</b> (fără pauză)`;
+
+  $('#dur-slider').value=brCfg.durMin;
+  $('#br-vol').value=Math.round((brCfg.vol==null?.55:brCfg.vol)*100);
+  $('#br-track').value=brCfg.track||'fluidscape';
+  $('#dur-val').textContent=`${brCfg.durMin} min`;
+  $('#br-sound').checked=brCfg.sound;
+
+  $('#br-card-title').textContent=`Sesiune de respirație · ${brCfg.durMin} min`;
+  $('#br-card-sub').textContent=is478?`4 · 7 · 8`:`${brCfg.inhale}s inspiri · ${brCfg.exhale}s expiri`;
+  ls.s('ritm:brcfg',brCfg);
+}
+
+$('#mode-flow').onclick=()=>{brCfg.mode='flow';syncBreathUI();};
+$('#mode-478').onclick=()=>{brCfg.mode='478';syncBreathUI();};
+$('#inhale-slider').oninput=e=>{brCfg.inhale=+e.target.value;syncBreathUI();};
+$('#dur-slider').oninput=e=>{brCfg.durMin=+e.target.value;syncBreathUI();};
+$('#br-vol').oninput=e=>{brCfg.vol=e.target.value/100;ls.s('ritm:brcfg',brCfg);if(brAudio)brAudio.volume=clamp(brCfg.vol,0,1);};
+$('#br-track').onchange=e=>{brCfg.track=e.target.value;ls.s('ritm:brcfg',brCfg);if(brState.open&&brCfg.sound&&!brState.paused)startCalmAudio();};
+$('#br-sound').onchange=e=>{brCfg.sound=e.target.checked;syncBreathUI();};
+
+function startCalmAudio(){
+  if(!brCfg.sound)return;
+  stopCalmAudio(true);
+  const url=TRACKS[brCfg.track]||TRACKS.fluidscape;
+  brAudio.src=url;
+  brAudio.volume=0.05;
+  brAudio.onerror=()=>startOfflinePad();
+  const p=brAudio.play();
+  if(p&&p.catch)p.catch(()=>startOfflinePad());
+  aud={online:true,target:clamp(brCfg.vol,0.05,1),started:performance.now()};
+}
+
+function stopCalmAudio(immediate=false){
+  if(aud&&aud.online){
+    try{brAudio.pause();if(immediate)brAudio.currentTime=0;}catch(e){}
+  }
+  aud=null;
+  if(fbOsc){
+    try{fbOsc.g.gain.setTargetAtTime(0.0001,audioCtx.currentTime,immediate?0.04:0.6);setTimeout(()=>{try{fbOsc.o.stop();fbOsc.o2.stop()}catch(e){}},immediate?80:800)}catch(e){}
+    fbOsc=null;
+  }
+}
+
+function startOfflinePad(){
+  if(!brCfg.sound||fbOsc)return;
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const c=audioCtx,t=c.currentTime;
+    const g=c.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.02,(brCfg.vol||.5)*.14),t+2);
+    const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;
+    const o=c.createOscillator(),o2=c.createOscillator();
+    o.type='sine';o.frequency.value=136.1;
+    o2.type='sine';o2.frequency.value=204.15;
+    o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(c.destination);
+    o.start();o2.start();
+    fbOsc={o,o2,g};
+  }catch(e){}
+}
+
+function openBreathSession(){
+  brState={open:true,running:true,paused:false,remSec:brCfg.durMin*60,elapsedSec:0,raf:null,lastTs:performance.now(),cycleT:0};
+  $('#fs-pattern-lbl').textContent=brCfg.mode==='478'?'4s · 7s · 8s':`${brCfg.inhale}s inspir · ${brCfg.exhale}s expir`;
+  $('#fs-sound-toggle').textContent=brCfg.sound?'🔊 Sunet ON':'🔇 Sunet OFF';
+  $('#fs-pause').textContent='Pauză';
+  $('#breathe-overlay').classList.add('open');
+  if(brCfg.sound)startCalmAudio();
+  brState.raf=requestAnimationFrame(breathLoop);
+}
+
+function breathLoop(ts){
+  if(!brState.open)return;
+  const dt=(ts-brState.lastTs)/1000;
+  brState.lastTs=ts;
+
+  if(brState.running && !brState.paused){
+    brState.remSec=Math.max(0,brState.remSec-dt);
+    brState.elapsedSec+=dt;
+    brState.cycleT+=dt;
+
+    const totalSecInt=Math.ceil(brState.remSec);
+    $('#fs-clock').textContent=`${pad(Math.floor(totalSecInt/60))}:${pad(totalSecInt%60)}`;
+
+    const inh=brCfg.inhale,hld=brCfg.hold,exh=brCfg.exhale,totalCycle=inh+hld+exh;
+    const t=brState.cycleT%totalCycle;
+
+    let phaseWord='inspiră',phaseRem=0,progress=0;
+    if(t<inh){
+      phaseWord='inspiră';phaseRem=Math.ceil(inh-t);
+      progress=0.5-0.5*Math.cos(Math.PI*(t/inh));
+    }else if(t<inh+hld){
+      phaseWord='menține';phaseRem=Math.ceil(inh+hld-t);
+      progress=1;
+    }else{
+      phaseWord='expiră';phaseRem=Math.ceil(totalCycle-t);
+      progress=0.5+0.5*Math.cos(Math.PI*((t-inh-hld)/exh));
+    }
+
+    const ring=$('#aura-ring'),halo=$('#aura-halo');
+    const scale=0.55+progress*0.45,opacity=0.35+progress*0.65,blurPx=26-progress*20,haloBlur=44-progress*22;
+
+    ring.style.transform=`scale(${scale.toFixed(3)})`;
+    ring.style.opacity=opacity.toFixed(3);
+    ring.style.filter=`blur(${blurPx.toFixed(1)}px)`;
+    halo.style.transform=`scale(${(scale*1.12).toFixed(3)})`;
+    halo.style.opacity=(0.28+progress*0.45).toFixed(3);
+    halo.style.filter=`blur(${haloBlur.toFixed(1)}px)`;
+
+    $('#aura-word').textContent=phaseWord;
+    $('#aura-sub').textContent=`${phaseRem}s`;
+
+    if(aud&&aud.online&&brCfg.sound&&!brAudio.paused){
+      const fade=Math.min(1,(ts-aud.started)/2200);
+      const baseV=brCfg.vol==null?.55:brCfg.vol;
+      brAudio.volume=clamp(baseV*fade*(0.78+0.22*progress),0,1);
+    }
+
+    if(brState.remSec<=0){finishBreathSession(true);return;}
+  }
+  brState.raf=requestAnimationFrame(breathLoop);
+}
+
+function finishBreathSession(completedFull){
+  cancelAnimationFrame(brState.raf);
+  stopCalmAudio();
+  brState.open=false;
+  $('#breathe-overlay').classList.remove('open');
+
+  if(brState.elapsedSec>=25){
+    const minsDone=Math.max(1,Math.round(brState.elapsedSec/60));
+    const bonus=clamp(Math.round(minsDone*2+2),4,12);
+    const curNow=new Date();
+    const tMin=clamp(curNow.getHours()*60+curNow.getMinutes(),360,1439);
+    day.entries.push({
+      t:tMin,
+      text:`Respirație ghidată (${minsDone} min · calmare stres)`,
+      delta:bonus,
+      loads:{}
+    });
+    persist();render();evo();
+  }
+}
+
+$('#open-breath-card').onclick=openBreathSession;
+$('#fs-pause').onclick=()=>{
+  brState.paused=!brState.paused;
+  $('#fs-pause').textContent=brState.paused?'Continuă':'Pauză';
+  if(brState.paused)stopCalmAudio();
+  else if(brCfg.sound)startCalmAudio();
+};
+$('#fs-stop').onclick=()=>finishBreathSession(false);
+$('#fs-sound-toggle').onclick=()=>{
+  brCfg.sound=!brCfg.sound;
+  syncBreathUI();
+  $('#fs-sound-toggle').textContent=brCfg.sound?'🔊 Sunet ON':'🔇 Sunet OFF';
+  if(brCfg.sound && !brState.paused)startCalmAudio();
+  else stopCalmAudio();
+};
+
+let greetNow=(()=>{const l=ls.g('ritm:lastOpen');ls.s('ritm:lastOpen',today);return l!==today})();
+function streakN(){let n=0;for(let i=1;i<=60;i++){const r=ls.g('ritm:d:'+key(new Date(now-i*864e5)));if(r&&r.entries&&r.entries.length)n++;else break}return n+(day.entries.length?1:0)}
+function renderHome(s,burnout){
+  if($('#tx').value.trim())return;
+  const r=window._rec||BAL,h=now.getHours();
+  const hi=h<5?'Salut!':h<12?'Bună dimineața!':h<18?'Bună ziua!':'Bună seara!';
+  const verdict=s>=75?'o zi de avânt.':s>=50?'o zi echilibrată.':s>=32?'o zi lejeră.':'o zi de refacere.';
+  const Vc=verdict[0].toUpperCase()+verdict.slice(1);
+  $('#home').innerHTML=greetNow
+    ?`<span class="d">${hi}</span> <span class="g">Energia ta e ${s}, deci azi e</span> <span class="d">${verdict}</span> <span class="g">Câteva lucruri mici, dacă ai chef.</span>`
+    :`<span class="d">${Vc}</span> <span class="g">${burnout>=50?'Ultimele zile au fost intense, nu te grăbi.':'Alege ce ți se potrivește.'}</span>`;
+  $('#hstats').innerHTML=`<span>Energie <b>${s}</b></span><span>Oboseală <b>${burnout}%</b></span><span>Serie <b>${streakN()} zile</b></span>`;
+  renderMini(s,burnout);
+}
+(function(){const wd=now.toLocaleDateString('ro-RO',{weekday:'short'}).replace('.',''),dm=now.toLocaleDateString('ro-RO',{day:'numeric',month:'short'}).replace('.','');
+ $('#date').innerHTML=`${wd[0].toUpperCase()+wd.slice(1)}, <span>${dm}</span>`;
+ const tr=$('#sh-track'),dots=[...document.querySelectorAll('.sh-dots i')];
+ tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);dots.forEach((d,j)=>d.classList.toggle('on',j===i))});
+ dots.forEach((d,j)=>d.onclick=()=>tr.scrollTo({left:j*tr.clientWidth,behavior:'smooth'}));
+ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.body.dataset.v=b.dataset.v}));})();
+
+const WX_LAT=47.01,WX_LON=28.86;
+let wxState=ls.g('ritm:wx');
+const WXK=c=>c===0?'clear':c<=2?'partly':c===3?'cloud':(c===45||c===48)?'fog':((c>=51&&c<=67)||(c>=80&&c<=82))?'rain':((c>=71&&c<=77)||c===85||c===86)?'snow':c>=95?'storm':'cloud';
+function wxNow(){
+  if(dev.on&&dev.wx&&dev.wx!=='auto'){const n=dev.wx==='night';return{k:n?'clear':dev.wx,day:!n}}
+  if(wxState)return wxState;
+  const h=new Date().getHours();return{k:'clear',day:h>=6&&h<20};
+}
+const cloudP=(x,y,sc,f)=>`<g transform="translate(${x} ${y}) scale(${sc})" fill="${f}"><rect x="0" y="24" width="124" height="30" rx="15"/><circle cx="38" cy="30" r="22"/><circle cx="72" cy="20" r="28"/><circle cx="102" cy="33" r="18"/></g>`;
+function drawWx(){
+  const{k,day}=wxNow();
+  const sun='<circle cx="352" cy="74" r="34" fill="var(--wxs)"/><circle cx="352" cy="74" r="47" fill="none" stroke="var(--wxs)" stroke-width="2" opacity=".55"/>';
+  const moon='<mask id="mm"><rect width="440" height="230" fill="#fff"/><circle cx="366" cy="62" r="26" fill="#000"/></mask><circle cx="350" cy="74" r="32" fill="var(--wxm)" mask="url(#mm)"/>';
+  const stars=[[290,40],[410,30],[392,126],[250,92]].map(([x,y],i)=>`<circle class="tw" style="animation-delay:${i*.7}s" cx="${x}" cy="${y}" r="2.2" fill="var(--wxm)"/>`).join('');
+  const body=day?sun:moon+stars;
+  const wet=cloudP(250,34,1.1,'var(--wx1)')+cloudP(340,62,.75,'var(--wx2)');
+  let st='',fx='';
+  if(k==='clear')st=body;
+  else if(k==='partly')st=body+cloudP(262,70,1,'var(--wx1)')+cloudP(360,40,.55,'var(--wx2)');
+  else if(k==='cloud')st=cloudP(246,36,1.15,'var(--wx1)')+cloudP(330,88,.8,'var(--wx2)');
+  else if(k==='fog')st='<rect x="250" y="50" width="170" height="14" rx="7" fill="var(--wx1)"/><rect x="284" y="76" width="136" height="14" rx="7" fill="var(--wx2)"/><rect x="236" y="102" width="150" height="14" rx="7" fill="var(--wx1)"/>';
+  else{st=wet;
+    if(k==='snow')fx=[276,298,320,342,364,386,408,288,352].map((x,i)=>`<circle class="fl" style="animation-delay:${(i%5)*.8}s" cx="${x}" cy="${104+(i%3)*8}" r="2.6" fill="var(--wxd)" opacity=".7"/>`).join('');
+    else fx=[274,296,318,340,362,384,406,285,350].map((x,i)=>`<line class="dr" style="animation-delay:${(i%5)*.3}s" x1="${x}" y1="${100+(i%3)*8}" x2="${x-5}" y2="${114+(i%3)*8}" stroke="var(--wxd)" stroke-width="2.4" stroke-linecap="round"/>`).join('')}
+  $('#wx').innerHTML=`<svg viewBox="0 0 440 230" preserveAspectRatio="xMaxYMin meet"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs><g filter="url(#rough)">${st}</g>${fx}</svg>`;
+}
+async function loadWx(){
+  if(wxState&&Date.now()-wxState.t<18e5){drawWx();return}
+  drawWx();
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${WX_LAT}&longitude=${WX_LON}&current=weather_code,is_day&timezone=auto`);
+    const j=await r.json();wxState={k:WXK(j.current.weather_code),day:!!j.current.is_day,t:Date.now()};ls.s('ritm:wx',wxState);drawWx()}catch(e){}
+}
+$('#dv-wx').value=dev.wx||'auto';
+$('#dv-wx').onchange=e=>{dev.wx=e.target.value;ls.s('ritm:dev',dev);drawWx()};
+
+// ===== MICI LUCRURI PENTRU AZI: + True Solo Yourself + Star (repetare parafrazată/mixată) =====
+const MCAT={aer:'Aer & mișcare',lumina:'Lumină',corp:'Corp',ordine:'Ordine',minte:'Minte',oameni:'Oameni',bucurii:'Bucurii',solo:'True Solo Yourself',start:'Mini-start',ecrane:'Fără ecrane',tu:'Pentru tine'};
+const MICRO=[
+ [
+  ['corp','Un pahar cu apă, acum',['Ia câteva înghițituri de apă rece sau la temperatura camerei','Hidratează-te lent cu un pahar de apă']],
+  ['corp','Mănâncă ceva simplu și cald',['Pregătește ceva ușor și cald pentru corp','Hrănește-te simplu, fără pretenții']],
+  ['lumina','Deschide fereastra, privește cerul 2 min',['Lasă aerul proaspăt să intre și uită-te puțin pe geam','Două minute de aer rece și lumină la fereastră']],
+  ['corp','Duș sau baie caldă',['Spală oboseala cu un duș cald fără grabă','Apă caldă pe umeri ca să se lase tensiunea']],
+  ['bucurii','Pune o melodie care îți place',['Pornește o piesă preferată și ascult-o până la capăt','Dă play unei melodii care îți schimbă ușor atmosfera']],
+  ['oameni','Trimite un mesaj scurt cuiva drag',['Scrie două rânduri calde cuiva la care ții','Trimite un simplu „m-am gândit la tine” unui prieten']],
+  ['solo','Fă-ți camera cozy: lumină caldă, liniște doar pentru tine',['Stinge lumina tare, lasă o veioză și bucură-te de spațiul tău','Transformă camera într-un refugiu calm, doar al tău']],
+  ['solo','Ascultă un podcast bun în timp ce strângi un singur lucru',['Fă dintr-un gest mic prin casă un ritual cu o poveste audio','Pune un episod audio și mișcă-te lent doar în ritmul tău']],
+  ['start','Alege un singur lucru, doar 2 minute',['Pornește ceva minuscul pentru 120 de secunde, apoi te poți opri','Fă primul pas mic, fără obligația de a termina']],
+  ['ecrane','10 minute întins, fără telefon',['Lasă telefonul în altă parte și întinde-te 10 minute','Zece minute de liniște fără ecran și fără notificări']],
+  ['start','Azi e suficient minimul. Atât.',['Dă-ți voie azi la varianta simplă și fără presiune','Păstrează doar esențialul pentru azi']],
+  ['bucurii','O cană de ceai, băută încet',['Fă un ceai cald și savurează-l fără să faci altceva','Încălzește-ți mâinile pe o cană de ceai timp de 5 minute']]
+ ],
+ [
+  ['aer','10 minute de mers, în ritmul tău',['Ieși la o plimbare scurtă de 10 min, fără țintă','Fă câțiva pași afară, cât să-ți schimbi aerul']],
+  ['lumina','10 minute de lumină naturală',['Prinde puțină lumină naturală afară sau pe balcon','Stai 10 min la soare sau la lumină de zi']],
+  ['ordine','Fă patul',['Întinde pătura peste pat ca să simți camera mai aerisită','Aranjează patul în 60 de secunde pentru un mic reset vizual']],
+  ['ordine','Strânge un singur lucru',['Pune la loc un obiect care stă de zile întregi aiurea','Eliberează o singură suprafață mică din cameră']],
+  ['minte','Notează 3 lucruri pentru care ești recunoscător',['Scrie 3 detalii mici care au fost ok azi','Găsește 3 lucruri mărunte care merită păstrate din zi']],
+  ['oameni','Sună sau scrie unui prieten',['Auzi-te 5 minute la telefon sau prin mesaj cu cineva apropiat','Întreabă un prieten ce mai face azi']],
+  ['solo','Ieși la o cafenea singur cu o carte sau un caiet',['Stai 20 min la o masă doar tu cu tine, fără grabă','Ia-ți o băutură caldă într-un loc liniștit și citește câteva pagini']],
+  ['solo','Gătește doar pentru tine ceva ce îți place, cu muzică',['Pregătește-ți o gustare preferată ca pentru un oaspete special: tu','Pune playlistul tău și gătește ceva bun, în ritmul tău']],
+  ['solo','10 min de pur și simplu nimic: liniște, fără telefon și fără scop',['Stai 10 min doar cu gândurile, fără ecran și fără sarcini — boredom calm','Oferă-ți 10 min de pauză totală de la orice stimulent']],
+  ['bucurii','Un episod din serialul tău preferat',['Urmărește un episod care îți place, fără să verifici telefonul','Relaxează-te cu o poveste familiară care îți face bine']],
+  ['corp','Fructe sau un smoothie',['Adu ceva proaspăt și colorat în farfurie','Mănâncă un fruct sau ceva ușor cu vitamine']],
+  ['bucurii','Muzică în timp ce speli vasele',['Transformă vasele într-un moment cu piesele tale preferate','Pune căștile cu muzică faină și rezolvă ceva mic prin casă']],
+  ['minte','Fă o poză cu ceva ce te bucură',['Surprinde un detaliu frumos din jurul tău cu camera','Caută un colț de lumină sau ceva interesant de fotografiat']],
+  ['ecrane','Notificările oprite o oră',['Pune telefonul pe „Nu deranja” pentru următoarea oră','Ia o pauză de o oră de la mesaje și alerte']]
+ ],
+ [
+  ['aer','Plimbare cu un podcast sau o listă audio',['Ieși la mers 20 min cu ceva interesant în căști','Combină mișcarea ușoară cu un audio care îți place']],
+  ['minte','5 minute de scris liber',['Pune pe hârtie tot ce îți trece prin cap, fără filtru','Eliberează mintea scriind liber 5 minute']],
+  ['minte','5 minute de mindfulness',['Observă respirația și sunetele din jur timp de 5 minute','Ancorează-te în prezent pentru câteva minute liniștite']],
+  ['ordine','Curăță un singur colț',['Alege un sertar sau un colț de masă și fă-l impecabil','Ordonează un mic spațiu pe care îl vezi des']],
+  ['bucurii','Gătește ceva simplu, cu muzică',['Încearcă o rețetă rapidă cu muzică bună pe fundal','Fă-ți de mâncare relaxat, fără să te uiți la ceas']],
+  ['oameni','O îmbrățișare de 5–10 secunde',['Îmbrățișează pe cineva apropiat câteva secunde în plus','Caută un moment simplu de apropiere și căldură']],
+  ['solo','Mergi la un film, o plimbare sau o masă solo, fără să aștepți pe nimeni',['Nu aștepta companie: ieși azi într-un loc fain doar tu cu tine','Fă-ți o ieșire solo — o plimbare sau o masă bună doar pe gustul tău']],
+  ['solo','Fă un mic proiect manual cu mâinile (puzzle, schiță, plante)',['Ține mâinile ocupate 20 min cu ceva creativ sau îngrijește plantele','Alege o activitate tactilă solo cu un audiobook pe fundal']],
+  ['solo','Planifică o mini-aventură viitoare doar după gustul tău',['Caută un oraș sau traseu unde ai merge singur și salvează câteva locuri','Fă o listă cu 3 locuri pe care vrei să le vizitezi solo']],
+  ['bucurii','Citește 15 minute',['Deschide o carte care te atrage pentru un sfert de oră','Citește câteva pagini cu o băutură caldă alături']],
+  ['lumina','Privește cerul 2 minute, afară',['Ieși afară și lasă privirea să se odihnească la distanță','Două minute sub cer deschis, departe de ecrane']],
+  ['oameni','Zâmbește cuiva sau fă un gest mic de bine',['Spune o vorbă bună cuiva întâlnit azi (vecin, casier, coleg)','Oferă un compliment sincer sau un mic ajutor']],
+  ['ecrane','O plimbare fără telefon',['Lasă telefonul acasă sau în buzunar pe silențios și mergi 15 min','Observă strada și oamenii fără să verifici ecranul']],
+  ['bucurii','Un hobby vechi, 20 de minute',['Reia ceva ce îți plăcea demult, doar pentru joacă','Dedică 20 de minute unei pasiuni uitate']]
+ ],
+ [
+  ['aer','Mișcare mai intensă: alergare sau sală',['Consumă energia printr-un antrenament bun sau o alergare','Mișcă corpul cu energie timp de 25–30 min']],
+  ['bucurii','Învață ceva nou 10 minute: limbă, instrument',['Exersează 10 min o abilitate nouă din pură curiozitate','Joacă-te 10 min cu o lecție scurtă de ceva ce vrei să știi']],
+  ['oameni','Întâlnește pe cineva, nu doar un mesaj',['Propune o cafea scurtă față în față unui prieten','Ieși să vezi pe cineva drag în persoană azi']],
+  ['solo','Explorează un cartier sau o potecă nouă singur',['Fă o explorare solo unde tu alegi complet ritmul și direcția','Mergi pe un traseu necunoscut singur, oprindu-te oriunde ai chef']],
+  ['solo','Dedică 25 min unui mini-obiectiv personal doar pentru tine',['Lucrează la un proiect mic pe care nu trebuie să-l arăți nimănui','Încearcă azi o tehnică nouă doar din bucuria de a fi cu tine']],
+  ['ordine','Pune deoparte hainele pe care nu le mai porți',['Fă loc în dulap eliberând 3–4 lucruri nefolosite','Triază rapid câteva haine sau obiecte inutile']],
+  ['bucurii','Creează ceva fără presiune: desen, montaj, scris',['Fă ceva creativ fără să-ți pese dacă iese perfect','Joacă-te cu ideile 20 min fără niciun scop serios']],
+  ['start','Alege 3 lucruri pentru mâine',['Pune în ordine 3 intenții clare pentru ziua de mâine','Pregătește terenul pentru mâine în 3 minute']],
+  ['minte','Scrie ce a mers bine săptămâna asta',['Fă o listă scurtă cu micile reușite recente','Notează 3 lucruri de care ești mândru din ultimele zile']],
+  ['oameni','Ajută pe cineva cu ceva mic',['Oferă o mână de ajutor cuiva din jurul tău','Fă o surpriză mică și utilă cuiva apropiat']]
+ ]
+];
+
+let miState=ls.g('ritm:mini:'+today)||{n:0},miDone=ls.g('ritm:done:'+today)||[],miFavs=ls.g('ritm:favs')||[],lastSB=[65,0];
+const miSeed=n=>[...(today+':'+n)].reduce((h,c)=>(h*31+c.charCodeAt(0))%2147483646,7)+1;
+const strHash=s=>[...s].reduce((h,c)=>(h*33+c.charCodeAt(0))>>>0,5381);
+
+function pickMini(lv,n){
+  const a=MICRO[lv].map((x,i)=>({id:lv+'-'+i,c:x[0],t:x[1]}));
+  let r=miSeed(n);const rnd=()=>(r=r*16807%2147483647)/2147483647;
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const out=[],used=new Set();
+
+  // Activitățile cu ★ se repetă mai des pe parcursul zilelor (1-2 locuri din 3)
+  const validFavs=miFavs.filter(id=>{const[p,q]=id.split('-');return MICRO[+p]&&MICRO[+p][+q]});
+  if(validFavs.length){
+    const favPool=[...validFavs];
+    for(let i=favPool.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[favPool[i],favPool[j]]=[favPool[j],favPool[i]]}
+    const maxFav=validFavs.length>=2&&rnd()<0.6?2:1;
+    favPool.slice(0,maxFav).forEach(id=>{
+      const[p,q]=id.split('-');
+      out.push(id);
+      used.add(MICRO[+p][+q][0]);
+    });
+  }
+
+  a.forEach(x=>{if(out.length<3&&!out.includes(x.id)&&!used.has(x.c)){used.add(x.c);out.push(x.id)}});
+  a.forEach(x=>{if(out.length<3&&!out.includes(x.id)){out.push(x.id)}});
+  return out;
+}
+
+function getMicroText(id){
+  const[a,b]=id.split('-');
+  const item=MICRO[+a]&&MICRO[+a][+b];
+  if(!item)return{c:'tu',t:''};
+  const alts=item[2]||[];
+  if(miFavs.includes(id)&&alts.length){
+    // Când e favorită, alege o formulare parafrazată/mixată în funcție de zi & refresh
+    const idx=strHash(today+':'+miState.n+':'+id)%alts.length;
+    return{c:item[0],t:alts[idx]};
+  }
+  return{c:item[0],t:item[1]};
+}
+
+function renderMini(s,burnout){
+  lastSB=[s,burnout];
+  const l=s<32?0:s<50?1:s<75?2:3,lv=burnout>=60?Math.min(l,1):l;
+  if(!miState.ids||(miState.lv!==lv&&!miDone.length)){miState.lv=lv;miState.ids=pickMini(lv,miState.n);ls.s('ritm:mini:'+today,miState)}
+  const cat=miState.ids.map(id=>{const m=getMicroText(id);return{id,c:m.c,t:m.t,fav:true}});
+  const r=window._rec,items=window._dm&&r?[{id:'rec',c:'tu',t:`${r[1].replace(/[.:]$/,'')} · ${r[3]}`,fav:false},...cat.slice(0,2)]:cat;
+  $('#mini').innerHTML=items.map(x=>{
+    const on=miDone.includes(x.id),st=x.fav&&miFavs.includes(x.id);
+    return`<div class="mi${on?' on':''}"><button type="button" class="mi-main" data-mi="${x.id}"><i class="ck">${on?'✓':''}</i><span class="mt">${x.t}</span></button><span class="mc">${MCAT[x.c]||x.c}</span>${x.fav?`<button type="button" class="mi-star${st?' on':''}" data-star="${x.id}" aria-label="Favorite" title="Repetă mai des, parafrazat">${st?'★':'☆'}</button>`:''}</div>`;
+  }).join('');
+}
+
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-star]');
+  if(sb){
+    const id=sb.dataset.star;
+    miFavs=miFavs.includes(id)?miFavs.filter(x=>x!==id):[...miFavs,id];
+    ls.s('ritm:favs',miFavs);
+    const st=state();renderMini(st.s,st.burnout);
+    return;
+  }
+  const b=e.target.closest('[data-mi]');
+  if(b){
+    const id=b.dataset.mi;
+    miDone=miDone.includes(id)?miDone.filter(x=>x!==id):[...miDone,id];
+    ls.s('ritm:done:'+today,miDone);persist();render();
+    {const st=state();renderMini(st.s,st.burnout)}
+    evo();return;
+  }
+  if(e.target.closest('#mi-re')){
+    miState.n++;miState.ids=pickMini(miState.lv,miState.n);miDone=[];
+    ls.s('ritm:mini:'+today,miState);ls.s('ritm:done:'+today,miDone);
+    persist();render();{const st=state();renderMini(st.s,st.burnout)}evo();
+  }
+});
+
+// ============================================================================
+// MODALS: ONE DAY WEEK RESET & DUȘ-CONTRAST
+// ============================================================================
+function renderResetModal(){
+  const rs=resetStats();
+  $('#reset-stats').innerHTML=`<span class="stat-pill">+${rs.energy} Energie azi</span><span class="stat-pill">-${rs.cells} celule oboseală</span>${now.getDay()===0?'<span class="stat-pill w">Duminică · Reset Day</span>':''}`;
+  $('#reset-sun-rem').checked=resetSunRem;
+  $('#reset-list').innerHTML=resetItems.map(it=>{
+    const on=resetDone.includes(it.id);
+    return`<div class="rst-item${on?' on':''}"><button type="button" class="rst-chk" data-rchk="${it.id}"><i class="ck">${on?'✓':''}</i><span>${it.text.replace(/</g,'&lt;')}</span></button><button type="button" class="rst-del" data-rdel="${it.id}" aria-label="Șterge">×</button></div>`;
+  }).join('')||'<div class="lbl" style="padding:10px 0">Lista e goală. Scrie mai jos ce te ajută pe tine la un Reset Total.</div>';
+}
+
+function openResetModal(){renderResetModal();$('#reset-modal').classList.add('open');}
+$('#btn-reset').onclick=openResetModal;
+$('#close-reset').onclick=()=>$('#reset-modal').classList.remove('open');
+$('#reset-modal').onclick=e=>{if(e.target===e.currentTarget)$('#reset-modal').classList.remove('open')};
+$('#reset-add').onclick=()=>{
+  const v=$('#reset-input').value.trim();if(!v)return;
+  resetItems=[...resetItems,{id:'r'+Date.now(),text:v}];
+  ls.s('ritm:resetItems',resetItems);
+  $('#reset-input').value='';renderResetModal();
+};
+$('#reset-input').addEventListener('keydown',e=>{if(e.key==='Enter')$('#reset-add').click()});
+$('#reset-sun-rem').onchange=e=>{resetSunRem=e.target.checked;ls.s('ritm:resetSunRem',resetSunRem);render();};
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#open-sun-rem')){openResetModal();return;}
+  const rc=e.target.closest('[data-rchk]');
+  if(rc){
+    const id=rc.dataset.rchk;
+    resetDone=resetDone.includes(id)?resetDone.filter(x=>x!==id):[...resetDone,id];
+    ls.s('ritm:resetDone:'+today,resetDone);
+    renderResetModal();persist();render();evo();return;
+  }
+  const rd=e.target.closest('[data-rdel]');
+  if(rd){
+    const id=rd.dataset.rdel;
+    resetItems=resetItems.filter(x=>x.id!==id);
+    resetDone=resetDone.filter(x=>x!==id);
+    ls.s('ritm:resetItems',resetItems);ls.s('ritm:resetDone:'+today,resetDone);
+    renderResetModal();persist();render();evo();
+  }
+});
+
+let cxPickIdx=0,cxRewIdx=0;
+function renderContrastModal(){
+  const s=state().s;
+  const high=s>=65;
+  const imp=contrastImpact();
+  let statusHtml=`<div class="pred-note ${high?'':'warn'}" style="margin-top:0">${high?`<b>Energie ridicată (${s}/100):</b> Merită să faci azi ceva mai greu și inconfortabil acum, pentru calm și încredere după.`:`<b>Energie moderată/scăzută (${s}/100):</b> Dacă alegi un „Duș-contrast” azi, încearcă varianta «Nimic / Boredom» și pregătește neapărat o recompensă bună după.`}</div>`;
+  if(contrastDay&&contrastDay.done){
+    statusHtml+=`<div style="margin-top:8px"><span class="stat-pill r">${imp.energy} Energie (task mare)</span><span class="stat-pill ${imp.cells<=0?'':'r'}">${imp.cells<=0?imp.cells:'+'+imp.cells} celule oboseală</span></div>`;
+  }
+  $('#contrast-status').innerHTML=statusHtml;
+  $('#cx-task').value=(contrastDay&&contrastDay.task)||CONTRAST_TASKS[cxPickIdx%CONTRAST_TASKS.length];
+  $('#cx-reward').value=(contrastDay&&contrastDay.reward)||CONTRAST_REWARDS[cxRewIdx%CONTRAST_REWARDS.length];
+
+  let actHtml='';
+  if(!contrastDay||!contrastDay.done){
+    actHtml=`<div class="lbl" style="margin-bottom:8px">După ce îl faci, cum te-ai simțit?</div>
+    <div class="row" style="margin-top:0">
+      <button type="button" class="btn" id="cx-done-good">Calm & încrezător (-12E / -2 cel.)</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn o" id="cx-done-stress" style="flex:1;padding:11px">Prea mult stres (-15E / +1 cel. până la recompensă)</button>
+    </div>`;
+  }else{
+    actHtml=`<div class="row" style="margin-top:0">
+      <button type="button" class="btn${contrastDay.rewardTaken?'':' o'}" id="cx-toggle-rew" style="flex:1;padding:12px">${contrastDay.rewardTaken?'✓ Recompensa a fost luată (+6E / refacere)':'🎁 Am luat recompensa de recuperare (+6E)'}</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn o" id="cx-reset-day" style="flex:1">Resetează Duș-contrast de azi</button>
+    </div>`;
+  }
+  $('#contrast-actions').innerHTML=actHtml;
+}
+
+$('#btn-contrast').onclick=()=>{renderContrastModal();$('#contrast-modal').classList.add('open');};
+$('#close-contrast').onclick=()=>$('#contrast-modal').classList.remove('open');
+$('#contrast-modal').onclick=e=>{if(e.target===e.currentTarget)$('#contrast-modal').classList.remove('open')};
+$('#cx-shuffle').onclick=()=>{cxPickIdx++;if(contrastDay)contrastDay.task=CONTRAST_TASKS[cxPickIdx%CONTRAST_TASKS.length];$('#cx-task').value=CONTRAST_TASKS[cxPickIdx%CONTRAST_TASKS.length];};
+$('#cx-rew-shuffle').onclick=()=>{cxRewIdx++;if(contrastDay)contrastDay.reward=CONTRAST_REWARDS[cxRewIdx%CONTRAST_REWARDS.length];$('#cx-reward').value=CONTRAST_REWARDS[cxRewIdx%CONTRAST_REWARDS.length];};
+
+document.addEventListener('click',e=>{
+  if(e.target.closest('#cx-done-good')||e.target.closest('#cx-done-stress')){
+    const feeling=e.target.closest('#cx-done-good')?'good':'stressed';
+    contrastDay={task:$('#cx-task').value.trim()||CONTRAST_TASKS[0],reward:$('#cx-reward').value.trim()||CONTRAST_REWARDS[0],done:true,feeling,rewardTaken:false};
+    ls.s('ritm:contrast:'+today,contrastDay);
+    renderContrastModal();persist();render();evo();return;
+  }
+  if(e.target.closest('#cx-toggle-rew')&&contrastDay){
+    contrastDay.rewardTaken=!contrastDay.rewardTaken;
+    ls.s('ritm:contrast:'+today,contrastDay);
+    renderContrastModal();persist();render();evo();return;
+  }
+  if(e.target.closest('#cx-reset-day')){
+    contrastDay=null;
+    try{localStorage.removeItem('ritm:contrast:'+today)}catch(err){}
+    renderContrastModal();persist();render();evo();
+  }
+});
+
+// ============================================================================
+// QUIZ & DEV MODE
+// ============================================================================
+function renderQuiz(){
+  const box=$('#quiz-box');
+  box.innerHTML=QUIZ.map((item,qi)=>`<div class="q-item"><div style="font-size:13.5px;font-weight:500">${qi+1}. ${item.q}</div><div class="q-opts">${item.opts.map(o=>`<button class="btn o ${quizAns[qi]===o.v?'on':''}" data-qi="${qi}" data-qv="${o.v}">${o.t}</button>`).join('')}</div></div>`).join('');
+  if(restType && REST_PROFILES[restType]){
+    $('#rt-badge').textContent=REST_PROFILES[restType].name;
+    $('#rt-desc').textContent=REST_PROFILES[restType].desc;
+  }
+}
+
+document.addEventListener('click',e=>{
+  const qb=e.target.closest('[data-qi]');
+  if(qb){
+    quizAns[qb.dataset.qi]=qb.dataset.qv;
+    ls.s('ritm:quizAns',quizAns);
+    const counts={activ:0,pasiv:0,noutate:0};
+    Object.values(quizAns).forEach(v=>counts[v]=(counts[v]||0)+1);
+    restType=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
+    ls.s('ritm:restType',restType);
+    renderQuiz();render();
+  }
+});
+
+function syncDevUI(){
+  $('#dev-on').checked=dev.on;
+  $('#dev-panel').style.display=dev.on?'block':'none';
+  $('#dev-badge').style.display=dev.on?'block':'none';
+}
+$('#dev-on').onchange=e=>{dev.on=e.target.checked;ls.s('ritm:dev',dev);syncDevUI();render();};
+$('#sim-hard').onclick=()=>simWeek('hard');
+$('#sim-good').onclick=()=>simWeek('good');
+$('#sim-clear').onclick=clearSim;
+
+function persist(){const s=state();ls.s('ritm:d:'+today,{entries:day.entries,final:s.saved,loads:s.loads});}
+$('#tx').addEventListener('input',render);
+$('#tm').addEventListener('input',render);
+$('#save').onclick=()=>{
+  const tx=$('#tx').value.trim();if(!tx)return;
+  const d=analyze(tx,sens,day.entries);
+  day.entries.push({t:clamp(mins($('#tm').value||'12:00'),360,1439),text:tx,delta:d.delta,loads:d.loads});
+  $('#tx').value='';persist();render();evo();
+};
+$('#rs').onclick=()=>{
+  day={entries:[]};resetDone=[];contrastDay=null;
+  ls.s('ritm:d:'+today,{entries:[],final:BASE,loads:{}});
+  ls.s('ritm:resetDone:'+today,[]);
+  try{localStorage.removeItem('ritm:contrast:'+today)}catch(e){}
+  $('#tx').value='';render();evo();
+};
+$('#sens').value=sens*100;$('#sv').textContent='Acum: '+Math.round(sens*100)+'%';
+$('#sens').oninput=e=>{sens=e.target.value/100;ls.s('ritm:sens',+e.target.value);$('#sv').textContent='Acum: '+e.target.value+'%';render();};
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.v;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach((v,j)=>v.classList.toggle('on',i===j));
+  $('#pl').style.transform=`translateX(${i*100}%)`;if(i==1)evo();window.scrollTo({top:0,behavior:'smooth'});
+});
+
+(function(){const tb=document.getElementById('tipbox');
+document.addEventListener('click',e=>{const t=e.target.closest('.tip');
+ if(!t){tb.style.display='none';return}
+ e.stopPropagation();if(tb.style.display==='block'&&tb._t===t){tb.style.display='none';return}
+ tb._t=t;tb.textContent=t.dataset.tip;tb.style.display='block';
+ const r=t.getBoundingClientRect(),w=tb.offsetWidth;
+ tb.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+r.width/2-w/2))+'px';
+ tb.style.top=(r.bottom+8+tb.offsetHeight>innerHeight?r.top-tb.offsetHeight-8:r.bottom+8)+'px'},true);
+window.addEventListener('scroll',()=>tb.style.display='none',{passive:true});})();
+syncBreathUI();
+renderQuiz();
+syncDevUI();
+render();
+evo();
+loadWx();
+
+// ============================================================================
+// RAMBLER VOICE ENGINE (Browser Speech RO + Gemini AI optional local key)
+// ============================================================================
+let gemKey=ls.g('ritm:geminiKey')||'';
+const syncRamblerUI=()=>{
+  $('#gem-key').value=gemKey?'••••••••••••':'';
+  $('#ram-badge').textContent=gemKey?'Gemini AI':'Browser RO';
+  $('#ram-badge').classList.toggle('l',!!gemKey);
+};
+$('#gem-save').onclick=()=>{
+  const v=$('#gem-key').value.trim();
+  if(!v||v.startsWith('••'))return;
+  gemKey=v;ls.s('ritm:geminiKey',gemKey);syncRamblerUI();
+};
+$('#gem-clear').onclick=()=>{
+  gemKey='';try{localStorage.removeItem('ritm:geminiKey')}catch(e){}
+  syncRamblerUI();
+};
+syncRamblerUI();
+
+function cleanRamblerText(t){
+  let s=(t||'').trim();
+  if(!s)return'';
+  // Elimină ezitările vocale frecvente și dublările accidentale de cuvinte
+  s=s.replace(/\b(ă+|î+|hmm+|uh+|um+)\b/gi,' ')
+     .replace(/\b([a-zăâîșț]+)\s+\1\b/gi,'$1')
+     .replace(/\s+([,.!?])/g,'$1')
+     .replace(/\s{2,}/g,' ')
+     .trim();
+  if(s)s=s[0].toUpperCase()+s.slice(1);
+  return s;
+}
+
+const micBtn=$('#mic-btn'),micStatus=$('#mic-status');
+const setMicMsg=(msg,show=true)=>{micStatus.textContent=msg;micStatus.style.display=show?'block':'none';};
+let recState={active:false,sr:null,mr:null,stream:null,chunks:[],mime:'audio/webm',prefix:''};
+
+function stopVoiceAll(){
+  recState.active=false;
+  micBtn.classList.remove('rec');
+  micBtn.textContent='🎙️';
+  if(recState.sr){try{recState.sr.stop()}catch(e){}recState.sr=null;}
+  if(recState.mr&&recState.mr.state!=='inactive'){try{recState.mr.stop()}catch(e){}}
+  if(recState.stream){recState.stream.getTracks().forEach(t=>t.stop());recState.stream=null;}
+}
+
+async function transcribeWithGemini(blob,mime){
+  micBtn.classList.add('busy');
+  setMicMsg('✨ Rambler AI curăță și transcrie vocea…');
+  try{
+    const base64=await new Promise((res,rej)=>{
+      const fr=new FileReader();
+      fr.onloadend=()=>res(String(fr.result).split(',')[1]||'');
+      fr.onerror=rej;
+      fr.readAsDataURL(blob);
+    });
+    const cleanMime=(mime||'audio/webm').split(';')[0];
+    const resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+encodeURIComponent(gemKey),{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        contents:[{parts:[
+          {inline_data:{mime_type:cleanMime,data:base64}},
+          {text:'Transcrie exact ce spune utilizatorul în limba română (păstrând eventualele cuvinte în engleză precum meeting, deadline, burnout). Aplică stilul Rambler: elimină ezitările (ăă, îî, hmm, gen), repetările accidentale și rezolvă autocorectările din mers, punând punctuație naturală. Returnează EXCLUSIV textul curat, fără explicații sau ghilimele.'}
+        ]}]
+      })
+    });
+    const data=await resp.json();
+    const out=(data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts||[]).map(p=>p.text||'').join('').trim();
+    if(!resp.ok||!out)throw new Error((data&&data.error&&data.error.message)||'Răspuns gol de la Gemini');
+    const prev=$('#tx').value.trim();
+    $('#tx').value=(prev?prev+' ':'')+out;
+    render();
+    setMicMsg('✓ Transcris cu Rambler AI');
+    setTimeout(()=>{if(!recState.active)setMicMsg('',false)},2800);
+  }catch(err){
+    setMicMsg('⚠️ Eroare Rambler AI: '+(err.message||'verifică cheia/internetul'));
+  }finally{
+    micBtn.classList.remove('busy');
+  }
+}
+
+micBtn.onclick=async()=>{
+  if(recState.active){
+    if(recState.mr&&recState.mr.state!=='inactive'){
+      recState.active=false;
+      micBtn.classList.remove('rec');
+      micBtn.textContent='🎙️';
+      recState.mr.stop();
+      return;
+    }
+    stopVoiceAll();
+    $('#tx').value=cleanRamblerText($('#tx').value);
+    render();
+    setMicMsg('✓ Text dictat și curățat');
+    setTimeout(()=>{if(!recState.active)setMicMsg('',false)},2200);
+    return;
+  }
+
+  // Mod 1: Gemini AI Rambler (dacă există cheie locală și MediaRecorder)
+  if(gemKey&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder){
+    try{
+      const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const cand=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+      const mr=cand?new MediaRecorder(stream,{mimeType:cand}):new MediaRecorder(stream);
+      recState={active:true,sr:null,mr,stream,chunks:[],mime:mr.mimeType||cand||'audio/webm',prefix:''};
+      mr.ondataavailable=e=>{if(e.data&&e.data.size>0)recState.chunks.push(e.data)};
+      mr.onstop=()=>{
+        const blob=new Blob(recState.chunks,{type:recState.mime});
+        if(recState.stream){recState.stream.getTracks().forEach(t=>t.stop());recState.stream=null;}
+        recState.mr=null;
+        if(blob.size>400)transcribeWithGemini(blob,recState.mime);
+        else setMicMsg('',false);
+      };
+      mr.start();
+      micBtn.classList.add('rec');
+      micBtn.textContent='⏹️';
+      setMicMsg('🎙️ Ascult (Rambler AI)… apasă din nou când termini');
+      return;
+    }catch(e){
+      setMicMsg('⚠️ Microfon blocat — încerc dictarea nativă…');
+    }
+  }
+
+  // Mod 2: Web Speech API nativ (Android Chrome, fără cheie API)
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    setMicMsg('⚠️ Browserul nu suportă dictarea vocală. Deschide în Chrome pe Android.');
+    return;
+  }
+  const sr=new SR();
+  sr.lang='ro-RO';sr.continuous=true;sr.interimResults=true;
+  recState={active:true,sr,mr:null,stream:null,chunks:[],mime:'',prefix:$('#tx').value.trim()};
+  let finalBuf='';
+  sr.onresult=e=>{
+    let interim='';
+    finalBuf='';
+    for(let i=0;i<e.results.length;i++){
+      const tr=e.results[i][0].transcript;
+      if(e.results[i].isFinal)finalBuf+=tr+' ';
+      else interim+=tr;
+    }
+    const combined=cleanRamblerText(finalBuf+interim);
+    $('#tx').value=(recState.prefix?recState.prefix+' ':'')+combined;
+    render();
+  };
+  sr.onerror=ev=>{
+    stopVoiceAll();
+    setMicMsg(ev.error==='not-allowed'?'⚠️ Permite accesul la microfon în setările site-ului.':'⚠️ Dictare oprită ('+ev.error+')');
+  };
+  sr.onend=()=>{
+    if(recState.active){
+      stopVoiceAll();
+      $('#tx').value=cleanRamblerText($('#tx').value);
+      render();
+      setMicMsg('✓ Dictare finalizată');
+      setTimeout(()=>{if(!recState.active)setMicMsg('',false)},2200);
+    }
+  };
+  try{
+    sr.start();
+    micBtn.classList.add('rec');
+    micBtn.textContent='⏹️';
+    setMicMsg('🎙️ Ascult (ro-RO)… vorbește natural, apasă ⏹️ la final');
+  }catch(err){
+    stopVoiceAll();
+    setMicMsg('⚠️ Nu s-a putut porni microfonul.');
+  }
+};
+
+// ============================================================================
+// PWA OFFLINE, PERSISTENT STORAGE & BACKUP LOCAL JSON
+// ============================================================================
+function updateStorageInfo(persisted){
+  let keys=0;
+  try{for(let i=0;i<localStorage.length;i++)if(localStorage.key(i).startsWith('ritm:'))keys++}catch(e){}
+  $('#store-badge').textContent=persisted?'Protejat':'Local';
+  $('#store-info').textContent=`${keys} înregistrări salvate local pe telefon${persisted?' (stocare persistentă activă)':''}. Nimic nu pleacă pe vreun server.`;
+}
+if(navigator.storage&&navigator.storage.persisted){
+  navigator.storage.persisted().then(p=>{
+    if(!p&&navigator.storage.persist)return navigator.storage.persist().then(np=>updateStorageInfo(np));
+    updateStorageInfo(p);
+  }).catch(()=>updateStorageInfo(false));
+}else updateStorageInfo(false);
+
+$('#exp-btn').onclick=()=>{
+  const dump={};
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ritm:')&&k!=='ritm:geminiKey')dump[k]=localStorage.getItem(k)}}catch(e){}
+  const blob=new Blob([JSON.stringify({app:'ritm',exportedAt:new Date().toISOString(),data:dump},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=`ritm-backup-${today}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+$('#imp-btn').onclick=()=>$('#imp-file').click();
+$('#imp-file').onchange=async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  try{
+    const parsed=JSON.parse(await f.text());
+    const data=parsed&&parsed.data?parsed.data:parsed;
+    let count=0;
+    Object.keys(data||{}).forEach(k=>{if(k.startsWith('ritm:')){localStorage.setItem(k,typeof data[k]==='string'?data[k]:JSON.stringify(data[k]));count++}});
+    alert(`Backup importat (${count} intrări). Aplicația se va reîncărca.`);
+    location.reload();
+  }catch(err){
+    alert('Fișier backup invalid.');
+  }
+};
+
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
