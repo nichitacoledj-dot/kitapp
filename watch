@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#dff0ff">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Ritm · Breathe Watch</title>
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{width:100%;height:100%;overflow:hidden;background:linear-gradient(180deg,#fbfdff 0%,#eef6ff 46%,#cfe6fc 100%);color:#234a75;font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:9% 11% 10%}
+.tabs{display:flex;gap:4px;z-index:3}
+.tab{background:rgba(255,255,255,.76);border:1px solid rgba(110,162,216,.24);color:#47709c;border-radius:99px;padding:4px 8px;font-size:10.5px;font-weight:600;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#8ec3f4,#6da8e6);color:#fff;border-color:transparent}
+.dial{position:relative;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.dial-ring{position:absolute;width:62vmin;height:62vmin;aspect-ratio:1/1;border-radius:50%;border:1.5px dashed rgba(109,168,230,.38);pointer-events:none}
+.dial-k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#5a83ad;margin-bottom:3px}
+.dial-v{font-size:21px;font-weight:700;color:#1d426b;line-height:1.15;max-width:84%}
+.dial-s{font-size:11px;color:#4f79a6;margin-top:4px}
+.row-ctrl{display:flex;align-items:center;gap:14px;margin-top:8px;z-index:3}
+.step-btn{width:30px;height:30px;border-radius:50%;border:1px solid rgba(110,162,216,.3);background:rgba(255,255,255,.82);color:#234a75;font-size:16px;display:grid;place-items:center;cursor:pointer}
+.bottom{display:flex;gap:8px;align-items:center;z-index:3}
+.btn-start{background:linear-gradient(135deg,#83baf0,#629ee0);color:#fff;border:0;border-radius:99px;padding:9px 24px;font-size:14px;font-weight:700;box-shadow:0 6px 18px rgba(98,158,224,.28);cursor:pointer}
+.btn-mini{background:rgba(255,255,255,.8);border:1px solid rgba(110,162,216,.24);color:#29527d;border-radius:99px;padding:7px 10px;font-size:11px;font-weight:600;cursor:pointer}
+.hint-bez{position:absolute;bottom:2px;font-size:9px;color:#628ab5;opacity:.75;pointer-events:none}
+
+/* SESSION VIEW */
+#ses{position:fixed;inset:0;z-index:10;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:8% 8% 9%;background:linear-gradient(180deg,#fbfdff 0%,#eef7ff 42%,#cde4fc 100%);opacity:0;transition:opacity .6s ease;will-change:opacity}
+#ses.open{display:flex;opacity:1}
+#ses.closing{opacity:0;pointer-events:none}
+.s-top{font-size:12px;font-weight:700;color:#2c5682;letter-spacing:.04em;z-index:3}
+.s-stage{position:relative;flex:none;width:66vmin;height:66vmin;aspect-ratio:1/1;display:grid;place-items:center}
+#wc{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:1}
+#ses.dots #wc{display:block}
+#ses.dots .w-aura,#ses.dots .w-halo{display:none}
+.w-halo{position:absolute;width:112%;height:112%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,rgba(164,210,250,.44) 0%,rgba(196,226,255,.20) 48%,rgba(224,242,255,0) 76%);transform:scale3d(.62,.62,1);opacity:.45;will-change:transform,opacity}
+.w-aura{position:absolute;width:88%;height:88%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle,#6aa5e3 0%,#89bcef 28%,#afd5f8 56%,rgba(216,236,254,.44) 76%,rgba(232,244,255,0) 96%);transform:scale3d(.56,.56,1);opacity:.45;will-change:transform,opacity}
+.s-txt{position:relative;z-index:3;text-align:center;pointer-events:none}
+#ses.alt .s-txt{position:absolute;bottom:4px;left:0;right:0}
+.s-word{font-size:18px;font-weight:700;color:#fff;text-shadow:0 1px 10px rgba(68,122,184,.36)}
+.s-sub{font-size:12px;color:rgba(255,255,255,.92);margin-top:2px;font-weight:600}
+#ses.dots .s-word{color:#234a75;text-shadow:0 0 12px rgba(250,253,255,.95)}
+#ses.dots .s-sub{color:#4d76a3;text-shadow:0 0 10px rgba(250,253,255,.95)}
+.s-bot{display:flex;gap:8px;z-index:3}
+</style>
+</head>
+<body>
+<div class="wrap" id="menu">
+  <div class="tabs">
+    <button type="button" class="tab on" data-t="0">Mod</button>
+    <button type="button" class="tab" data-t="1">Min</button>
+    <button type="button" class="tab" data-t="2">Sec</button>
+    <button type="button" class="tab" data-t="3">Stil</button>
+  </div>
+  <div class="dial" id="dial-tap">
+    <div class="dial-ring"></div>
+    <div class="dial-k" id="dk">METODĂ</div>
+    <div class="dial-v" id="dv">Ritmic</div>
+    <div class="dial-s" id="ds">4s inspir · 6.5s expir</div>
+    <div class="row-ctrl">
+      <button type="button" class="step-btn" id="prev-v" aria-label="Înapoi">‹</button>
+      <button type="button" class="step-btn" id="next-v" aria-label="Înainte">›</button>
+    </div>
+  </div>
+  <div class="bottom">
+    <button type="button" class="btn-mini" id="vib-btn">Vibro ON</button>
+    <button type="button" class="btn-start" id="go-btn">Start</button>
+  </div>
+  <div class="hint-bez">Rotește bezelul · atinge centrul</div>
+</div>
+
+<div id="ses">
+  <div class="s-top" id="s-clock">03:00</div>
+  <div class="s-stage" id="s-stage">
+    <canvas id="wc"></canvas>
+    <div class="w-halo" id="w-halo"></div>
+    <div class="w-aura" id="w-aura"></div>
+    <div class="s-txt">
+      <div class="s-word" id="s-word">inspiră</div>
+      <div class="s-sub" id="s-sub">4s</div>
+    </div>
+  </div>
+  <div class="s-bot">
+    <button type="button" class="btn-mini" id="s-pause">Pauză</button>
+    <button type="button" class="btn-mini" id="s-stop">Încheie</button>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ls={g(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const MODES=[
+  {id:'flow',name:'Ritmic',sub:'4s inspir · 6.5s expir',inh:4,hld:0,exh:6.5,hld2:0},
+  {id:'478',name:'4 – 7 – 8',sub:'4s · 7s · 8s relaxare',inh:4,hld:7,exh:8,hld2:0},
+  {id:'box',name:'Box 4·4·4·4',sub:'Pătrat din buline',inh:4,hld:4,exh:4,hld2:4},
+  {id:'alt',name:'Nări alt.',sub:'Semicerc stânga ↔ dreapta',inh:4,hld:0,exh:4,hld2:0}
+];
+const MINS=[1,2,3,5,8,10,15];
+const STYLES=[
+  {id:'auto',name:'Auto',sub:'Alternează aură & cerculețe'},
+  {id:'aura',name:'Aură',sub:'Lumină fină de iarnă'},
+  {id:'dots',name:'Cerculețe',sub:'Constelație 3D'}
+];
+
+let cfg=ls.g('ritm:watchcfg')||{m:0,d:2,s:0,sec:4,vib:true,flip:false};
+if(!cfg.sec)cfg.sec=4;
+let tab=0,bezLast=0,bezAcc=0,wake=null;
+let st={open:false,closing:false,paused:false,rem:180,raf:null,last:0,cyc:0,phase:null,vis:'aura',lastC:-1,lastW:'',lastS:-1,cw:200,ch:200};
+
+const els={
+  menu:$('#menu'),ses:$('#ses'),stage:$('#s-stage'),wc:$('#wc'),
+  ctx:$('#wc').getContext('2d'),halo:$('#w-halo'),aura:$('#w-aura'),
+  clock:$('#s-clock'),word:$('#s-word'),sub:$('#s-sub'),
+  dk:$('#dk'),dv:$('#dv'),ds:$('#ds'),vib:$('#vib-btn'),pause:$('#s-pause')
+};
+
+// Constelație ușoară pentru ceas (96 puncte)
+const DOTS=Array.from({length:96},(_,i)=>{
+  const u1=((Math.sin(i*12.9898)*43758.5453)%1+1)%1;
+  const u2=((Math.sin(i*78.233)*43758.5453)%1+1)%1;
+  const u3=((Math.sin(i*39.425)*43758.5453)%1+1)%1;
+  return{
+    ang:i*2.3999632+(u1-0.5)*0.3,
+    dist:clamp(Math.pow((i+0.5)/96,0.38)+(u2-0.5)*0.07,0.05,1),
+    rad:1.3+Math.pow(u3,1.5)*2.8,
+    tone:u2>0.75?'#9fd0fa':u1>0.45?'#74afeb':'#5895d6'
+  };
+});
+
+// Grilă 10×10 pentru Box pe ecran mic
+const BN=10,BDOTS=[];
+for(let r=0;r<BN;r++){
+  for(let c=0;c<BN;c++){
+    const nx=(c/(BN-1))*2-1,ny=(r/(BN-1))*2-1;
+    const wx=nx*(1-0.11*ny*ny),wy=ny*(1-0.11*nx*nx);
+    const ed=Math.max(Math.abs(nx),Math.abs(ny));
+    const baseR=1.6+2.2*Math.pow(ed,1.3);
+    let q=0,al=0,dp=1-ed;
+    if(Math.abs(ny)>=Math.abs(nx)){if(ny<=0){q=0;al=c/(BN-1)}else{q=2;al=1-c/(BN-1)}}
+    else{if(nx>=0){q=1;al=r/(BN-1)}else{q=3;al=1-r/(BN-1)}}
+    BDOTS.push({wx,wy,baseR,at:q+al*0.68+dp*0.24,nx,ny});
+  }
+}
+
+const ACOLS=16,ARINGS=5,ACOLORS=['#2e7ce6','#4e94ee','#70aef5','#96c6fa','#bee0fe'];
+
+function vib(kind){
+  if(!cfg.vib||!navigator.vibrate)return;
+  try{
+    navigator.vibrate(0);
+    if(kind==='tick')navigator.vibrate(12);
+    else if(kind==='inhale')navigator.vibrate([26,48,36]);
+    else if(kind==='exhale')navigator.vibrate([32,52,18]);
+    else navigator.vibrate([18,36,18]);
+  }catch(e){}
+}
+
+function syncMenu(){
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===tab));
+  const m=MODES[cfg.m],mins=MINS[cfg.d],stl=STYLES[cfg.s],sec=cfg.sec||4;
+  if(tab===0){
+    els.dk.textContent='METODĂ';els.dv.textContent=m.name;
+    els.ds.textContent=m.id==='478'?m.sub:(m.id==='flow'?`${sec}s · ${(sec+2.5).toFixed(1)}s`:`${sec}s / fază`);
+  }else if(tab===1){
+    els.dk.textContent='DURATĂ';els.dv.textContent=mins+' min';els.ds.textContent=m.name+' · '+sec+'s';
+  }else if(tab===2){
+    els.dk.textContent='TIMP INSPIR';
+    els.dv.textContent=m.id==='478'?'4 – 7 – 8':(sec+' sec');
+    els.ds.textContent=m.id==='478'?'Fix pentru 4-7-8':(m.id==='flow'?`Expir automat: ${(sec+2.5).toFixed(1)}s`:'Egal pentru toate fazele');
+  }else{
+    const locked=m.id==='box'||m.id==='alt';
+    els.dk.textContent='STIL VIZUAL';
+    els.dv.textContent=locked?(m.id==='box'?'Pătrat buline':'Semicerc nări'):stl.name;
+    els.ds.textContent=locked?'Fix pentru această metodă':stl.sub;
+  }
+  els.vib.textContent=cfg.vib?'Vibro ON':'Vibro OFF';
+  ls.s('ritm:watchcfg',cfg);
+}
+
+function stepDial(dir){
+  if(st.open&&!st.closing){
+    st.rem=Math.max(5,st.rem+dir*60);
+    st.lastC=-1;
+    vib('tick');
+    return;
+  }
+  if(tab===0)cfg.m=(cfg.m+dir+MODES.length)%MODES.length;
+  else if(tab===1)cfg.d=clamp(cfg.d+dir,0,MINS.length-1);
+  else if(tab===2)cfg.sec=clamp((cfg.sec||4)+dir*0.5,2,10);
+  else cfg.s=(cfg.s+dir+STYLES.length)%STYLES.length;
+  vib('tick');
+  syncMenu();
+}
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;vib('tick');syncMenu();});
+$('#dial-tap').onclick=e=>{if(e.target.closest('.step-btn'))return;tab=(tab+1)%4;vib('tick');syncMenu();};
+$('#prev-v').onclick=e=>{e.stopPropagation();stepDial(-1);};
+$('#next-v').onclick=e=>{e.stopPropagation();stepDial(1);};
+$('#vib-btn').onclick=()=>{cfg.vib=!cfg.vib;if(cfg.vib)vib('tick');syncMenu();};
+
+// Suport bezel Galaxy Watch 4 Classic (Samsung Internet: rotarydetent + wheel + tastatură)
+document.addEventListener('rotarydetent',e=>{
+  const d=e.detail&&e.detail.direction==='CW'?1:-1;
+  stepDial(d);
+});
+window.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const now=performance.now();
+  bezAcc+=e.deltaY;
+  if(now-bezLast>95&&Math.abs(bezAcc)>6){
+    bezLast=now;
+    const dir=bezAcc>0?1:-1;
+    bezAcc=0;
+    stepDial(dir);
+  }
+},{passive:false});
+window.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')stepDial(1);
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp')stepDial(-1);
+  else if(e.key==='Enter'||e.key===' '){
+    if(st.open)togglePause();else startWatch();
+  }
+});
+
+function sizeCanvas(){
+  const r=els.stage.getBoundingClientRect();
+  const w=Math.max(160,r.width||200),h=Math.max(160,r.height||200);
+  els.wc.width=Math.round(w);els.wc.height=Math.round(h);
+  st.cw=w;st.ch=h;
+}
+
+function drawDots(p){
+  const ctx=els.ctx,w=st.cw,h=st.ch,cx=w/2,cy=h/2,maxR=Math.min(w,h)*0.44;
+  ctx.clearRect(0,0,w,h);
+  const sc=0.54+p*0.44,ry=-p*7,ba=0.25+p*0.7,exp=1+(1-p)*0.85;
+  for(let i=0;i<DOTS.length;i++){
+    const d=DOTS[i],r=d.dist*maxR*sc;
+    ctx.globalAlpha=clamp(ba*(1-d.dist*0.25*(1-p)),0.08,0.94);
+    ctx.fillStyle=d.tone;
+    ctx.beginPath();
+    ctx.arc(cx+Math.cos(d.ang)*r,cy+Math.sin(d.ang)*r+ry,d.rad*(0.76+0.34*p)*exp,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawBox(cn){
+  const ctx=els.ctx,w=st.cw,h=st.ch,cx=w/2,cy=h/2,half=Math.min(w,h)*0.39;
+  const endFade=cn>3.72?clamp((4-cn)/0.28,0.16,1):1;
+  ctx.clearRect(0,0,w,h);
+  for(let i=0;i<BDOTS.length;i++){
+    const d=BDOTS[i],x=cx+d.wx*half,y=cy+d.wy*half;
+    const raw=(cn-d.at)/0.24,u=clamp(raw,0,1),ease=u===0?0:(1-Math.pow(1-u,3));
+    if(ease<=0.01){
+      ctx.globalAlpha=0.11;ctx.fillStyle='#6aa5e3';
+      ctx.beginPath();ctx.arc(x,y,d.baseR*0.65,0,Math.PI*2);ctx.fill();continue;
+    }
+    const wave=raw>0&&raw<1.15?Math.sin(Math.min(1,raw)*Math.PI):0;
+    ctx.globalAlpha=clamp((0.14+0.8*ease)*endFade,0.06,0.94);
+    ctx.fillStyle=wave>0.2?'#99ccfa':(Math.max(Math.abs(d.nx),Math.abs(d.ny))>0.65?'#5c98d9':'#78b4ec');
+    ctx.beginPath();ctx.arc(x,y,d.baseR*(0.45+0.55*ease+0.22*wave),0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+
+function drawAlt(breathLvl,side,isInhale){
+  const ctx=els.ctx,w=st.cw,h=st.ch,cx=w/2,cy=h*0.66;
+  const maxR=Math.min(w*0.46,h*0.56),minR=maxR*0.14,step=(maxR-minR)/ARINGS,dA=Math.PI/ACOLS;
+  ctx.clearRect(0,0,w,h);
+  ctx.strokeStyle='rgba(85,140,200,0.20)';ctx.lineWidth=0.8;
+  for(let rg=0;rg<=ARINGS;rg++){ctx.beginPath();ctx.arc(cx,cy,minR+rg*step,Math.PI,Math.PI*2);ctx.stroke()}
+  for(let c=0;c<=ACOLS;c++){const a=Math.PI+c*dA;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*minR,cy+Math.sin(a)*minR);ctx.lineTo(cx+Math.cos(a)*maxR,cy+Math.sin(a)*maxR);ctx.stroke()}
+  if(breathLvl>0.005){
+    for(let c=0;c<ACOLS;c++){
+      const a0=Math.PI+c*dA,a1=a0+dA,xNorm=Math.cos(a0+dA*0.5);
+      const tSide=side==='L'?(0.5-0.5*xNorm):(0.5+0.5*xNorm);
+      const sideOp=0.28+0.64*Math.pow(tSide,0.85);
+      for(let rg=0;rg<ARINGS;rg++){
+        const th=(rg/(ARINGS-1))*0.78+(isInhale?(1-tSide):tSide)*0.22;
+        const cu=clamp((breathLvl-th*0.72)/0.28,0,1);
+        if(cu<=0.01)continue;
+        ctx.globalAlpha=clamp(cu*sideOp*(1-rg*0.06),0.04,0.92);
+        ctx.fillStyle=ACOLORS[rg];
+        ctx.beginPath();ctx.arc(cx,cy,minR+(rg+1)*step-0.4,a0,a1);ctx.arc(cx,cy,minR+rg*step+0.4,a1,a0,true);ctx.closePath();ctx.fill();
+      }
+    }
+  }
+  ctx.globalAlpha=1;
+}
+
+async function reqWake(){try{if('wakeLock' in navigator&&!wake)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function relWake(){try{if(wake){wake.release();wake=null}}catch(e){}}
+
+function startWatch(){
+  const m=MODES[cfg.m],stl=STYLES[cfg.s];
+  let vis='aura';
+  if(m.id==='box')vis='box';
+  else if(m.id==='alt')vis='alt';
+  else if(stl.id==='dots')vis='dots';
+  else if(stl.id==='auto'){cfg.flip=!cfg.flip;ls.s('ritm:watchcfg',cfg);vis=cfg.flip?'dots':'aura';}
+
+  vib('tick');reqWake();
+  st={open:true,closing:false,paused:false,rem:MINS[cfg.d]*60,raf:null,last:performance.now(),cyc:0,phase:null,vis,lastC:-1,lastW:'',lastS:-1,cw:200,ch:200};
+  els.pause.textContent='Pauză';
+  els.ses.classList.remove('closing');
+  els.ses.classList.toggle('dots',vis!=='aura');
+  els.ses.classList.toggle('alt',vis==='alt');
+  els.ses.style.display='flex';
+  void els.ses.offsetWidth;
+  els.ses.classList.add('open');
+  els.menu.style.display='none';
+  sizeCanvas();
+  st.raf=requestAnimationFrame(loop);
+}
+
+function loop(ts){
+  if(!st.open||st.closing)return;
+  const dt=Math.min(0.1,(ts-st.last)/1000);st.last=ts;
+  if(!st.paused){
+    st.rem=Math.max(0,st.rem-dt);st.cyc+=dt;
+    const ci=Math.ceil(st.rem);
+    if(ci!==st.lastC){st.lastC=ci;els.clock.textContent=`${pad(Math.floor(ci/60))}:${pad(ci%60)}`;}
+    const m=MODES[cfg.m],sec=cfg.sec||4;
+    let pw='inspiră',pk='inhale',pr=0,p=0,bn=0,aS='L',aInh=true;
+    if(m.id==='alt'){
+      const s=sec,tot=s*4,t=st.cyc%tot,si=Math.floor(t/s),lt=t-si*s,u=0.5-0.5*Math.cos(Math.PI*(lt/s));
+      pr=Math.ceil(s-lt);
+      if(si===0){pw='inspiră · st';pk='inhale';p=u;aS='L';aInh=true;}
+      else if(si===1){pw='expiră · dr';pk='exhale';p=1-u;aS='R';aInh=false;}
+      else if(si===2){pw='inspiră · dr';pk='inhale';p=u;aS='R';aInh=true;}
+      else{pw='expiră · st';pk='exhale';p=1-u;aS='L';aInh=false;}
+    }else{
+      const inh=m.id==='flow'?sec:(m.id==='box'?sec:m.inh);
+      const hld=m.id==='box'?sec:m.hld;
+      const exh=m.id==='flow'?(sec+2.5):(m.id==='box'?sec:m.exh);
+      const hld2=m.id==='box'?sec:m.hld2;
+      const tot=inh+hld+exh+hld2,t=st.cyc%tot;
+      if(t<inh){pw='inspiră';pk='inhale';pr=Math.ceil(inh-t);p=0.5-0.5*Math.cos(Math.PI*(t/inh));bn=t/inh;}
+      else if(t<inh+hld){pw='menține';pk='hold1';pr=Math.ceil(inh+hld-t);p=1;bn=1+(t-inh)/hld;}
+      else if(t<inh+hld+exh){pw='expiră';pk='exhale';pr=Math.ceil(inh+hld+exh-t);p=0.5+0.5*Math.cos(Math.PI*((t-inh-hld)/exh));bn=2+(t-inh-hld)/exh;}
+      else{pw='menține';pk='hold2';pr=Math.ceil(tot-t);p=0;bn=3+(t-inh-hld-exh)/hld2;}
+    }
+    if(st.phase!==pk){if(st.phase!==null)vib(pk);st.phase=pk;}
+    if(st.vis==='alt')drawAlt(p,aS,aInh);
+    else if(st.vis==='box')drawBox(bn);
+    else if(st.vis==='dots')drawDots(p);
+    else{
+      const sc=0.55+p*0.45,s1=sc.toFixed(3),s2=(sc*1.12).toFixed(3);
+      els.aura.style.transform=`scale3d(${s1},${s1},1)`;els.aura.style.opacity=(0.35+p*0.65).toFixed(3);
+      els.halo.style.transform=`scale3d(${s2},${s2},1)`;els.halo.style.opacity=(0.28+p*0.45).toFixed(3);
+    }
+    if(pw!==st.lastW){st.lastW=pw;els.word.textContent=pw;}
+    if(pr!==st.lastS){st.lastS=pr;els.sub.textContent=pr+'s';}
+    if(st.rem<=0){stopWatch();return;}
+  }
+  st.raf=requestAnimationFrame(loop);
+}
+
+function togglePause(){if(st.closing)return;st.paused=!st.paused;els.pause.textContent=st.paused?'Continuă':'Pauză';vib('tick');}
+function stopWatch(){
+  if(!st.open||st.closing)return;
+  st.closing=true;cancelAnimationFrame(st.raf);relWake();
+  els.menu.style.display='flex';
+  els.ses.classList.add('closing');
+  setTimeout(()=>{els.ses.classList.remove('open','closing','dots','alt');els.ses.style.display='none';st.open=false;st.closing=false;},620);
+}
+
+$('#go-btn').onclick=startWatch;
+$('#s-pause').onclick=togglePause;
+$('#s-stop').onclick=stopWatch;
+els.stage.onclick=togglePause;
+syncMenu();
+</script>
+</body>
+</html>
