@@ -1,7 +1,8 @@
-const CACHE_NAME = 'ritm-app-v3';
+const CACHE_NAME = 'ritm-app-v5';
 const APP_ASSETS = [
   './',
   './index.html',
+  './watch.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
