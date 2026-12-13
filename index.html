@@ -100,19 +100,18 @@ input[type=range]{width:100%;accent-color:var(--g);margin:4px 0 10px}
 .breath-trigger{position:relative;overflow:hidden;cursor:pointer;text-align:center;padding:26px 18px;border:1.5px solid rgba(14,104,201,.28);transition:transform .2s,box-shadow .2s}
 .breath-trigger:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(14,104,201,.14)}
 .mini-aura{width:128px;height:128px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#05193d 0%,#0b4ca8 34%,#3ca3f7 68%,rgba(135,206,250,0) 76%);filter:blur(.3px);box-shadow:0 0 36px rgba(14,104,201,.32);color:#fff;font-family:Fraunces,serif;font-size:17px;letter-spacing:.02em}
-.preset-row{display:flex;gap:8px;margin-bottom:14px}
-.preset-row .btn.o{flex:1;text-align:center;padding:10px 8px}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.preset-row .btn.o{flex:1 1 calc(50% - 4px);text-align:center;padding:10px 8px}
 .ctrl-box{background:rgba(120,140,130,.08);border-radius:16px;padding:12px 14px;margin-bottom:10px}
 .ctrl-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:4px}
 
 #breathe-overlay{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(24px + env(safe-area-inset-top,0px)) 22px calc(32px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 48%,#eef6fe 0%,#dfeefb 55%,#d2e5f8 100%);color:#10233c;overflow:hidden}
-#breathe-overlay.open{display:flex;animation:fadeOv .45s ease}
-@keyframes fadeOv{from{opacity:0}to{opacity:1}}
+#breathe-overlay.open{display:flex}
 .fs-top{width:100%;max-width:440px;display:flex;justify-content:space-between;align-items:center;z-index:2}
-.fs-pill{background:rgba(255,255,255,.68);backdrop-filter:blur(10px);border:1px solid rgba(16,35,60,.1);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500;color:#10233c}
+.fs-pill{background:rgba(255,255,255,.86);border:1px solid rgba(16,35,60,.1);border-radius:99px;padding:7px 14px;font-size:13px;font-weight:500;color:#10233c}
 .fs-stage{position:relative;width:min(88vw,400px);height:min(88vw,400px);display:grid;place-items:center;z-index:1}
-.aura-halo{position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,rgba(14,104,201,.42) 0%,rgba(66,168,245,.26) 46%,rgba(135,206,250,0) 76%);filter:blur(32px);transform:scale(.62);opacity:.45;will-change:transform,opacity,filter}
-.aura-ring{position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle,#030b1c 0%,#062a69 26%,#0e68c9 52%,#42a8f5 74%,rgba(135,206,250,0) 96%);filter:blur(18px);transform:scale(.56);opacity:.45;will-change:transform,opacity,filter}
+.aura-halo{position:absolute;inset:-24px;border-radius:50%;transform:scale3d(.62,.62,1);opacity:.45;will-change:transform,opacity}
+.aura-ring{position:absolute;inset:8px;border-radius:50%;transform:scale3d(.56,.56,1);opacity:.45;will-change:transform,opacity}
 .aura-core-text{position:relative;z-index:3;text-align:center;pointer-events:none}
 .aura-word{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:500;color:#ffffff;text-shadow:0 2px 16px rgba(3,11,28,.65);letter-spacing:.02em}
 .aura-sub{font-size:13px;color:rgba(255,255,255,.88);margin-top:4px;font-weight:500;text-shadow:0 1px 8px rgba(3,11,28,.55)}
@@ -190,11 +189,12 @@ body[data-v="0"] nav{background:rgba(42,54,50,.82);border-color:rgba(255,255,255
 #v2 .btn.o.on{background:linear-gradient(135deg,#8ec3f4,#6da8e6);border-color:#7cb5ee;color:#fff}
 #v2 input[type=range]{accent-color:#74afe8}
 #v2 .switch input{accent-color:#74afe8}
-#breathe-overlay{background:linear-gradient(180deg,#fbfdff 0%,#f0f7ff 38%,#dfeffe 72%,#c9e3fc 100%);color:#254d7a;opacity:0;transition:opacity .65s cubic-bezier(.22,.61,.36,1)}
+#breathe-overlay{background:linear-gradient(180deg,#fbfdff 0%,#f0f7ff 38%,#dfeffe 72%,#c9e3fc 100%);color:#254d7a;opacity:0;transition:opacity .65s cubic-bezier(.22,.61,.36,1);will-change:opacity}
 #breathe-overlay.open{display:flex;opacity:1}
 #breathe-overlay.closing{opacity:0;pointer-events:none}
-.aura-halo{background:radial-gradient(circle,rgba(164,210,250,.48) 0%,rgba(196,226,255,.28) 50%,rgba(224,242,255,0) 78%)}
-.aura-ring{background:radial-gradient(circle,#6aa5e3 0%,#89bcef 30%,#afd5f8 58%,#d8ecfe 80%,rgba(232,244,255,0) 96%)}
+body.breathing main,body.breathing nav,body.breathing #sheet,body.breathing #wx{display:none!important}
+.aura-halo{background:radial-gradient(circle,rgba(164,210,250,.44) 0%,rgba(196,226,255,.20) 48%,rgba(224,242,255,0) 76%)}
+.aura-ring{background:radial-gradient(circle,#6aa5e3 0%,#89bcef 28%,#afd5f8 56%,rgba(216,236,254,.44) 76%,rgba(232,244,255,0) 96%)}
 .aura-word{color:#ffffff;text-shadow:0 2px 16px rgba(68,122,184,.34)}
 .aura-sub{color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(68,122,184,.28)}
 #breathe-overlay.dots-mode .aura-word{color:#234a75;text-shadow:0 0 18px rgba(250,253,255,.95),0 1px 6px rgba(250,253,255,.9)}
@@ -202,6 +202,7 @@ body[data-v="0"] nav{background:rgba(42,54,50,.82);border-color:rgba(255,255,255
 #br-canvas{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:1;pointer-events:none}
 #breathe-overlay.dots-mode #br-canvas{display:block}
 #breathe-overlay.dots-mode .aura-halo,#breathe-overlay.dots-mode .aura-ring{display:none}
+#breathe-overlay.alt-mode .aura-core-text{position:absolute;bottom:14px;left:0;right:0}
 .fs-pill{background:rgba(255,255,255,.78);border:1px solid rgba(110,162,216,.22);color:#29527d}
 .fs-clock{color:#254d7a;text-shadow:0 1px 10px rgba(255,255,255,.65)}
 .fs-btn{background:linear-gradient(135deg,#83baf0,#629ee0);color:#fff;box-shadow:0 8px 22px rgba(98,158,224,.26)}
@@ -311,6 +312,7 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:12px;
 <button class="btn o on" id="mode-flow">Ritmic</button>
 <button class="btn o" id="mode-478">4 – 7 – 8</button>
 <button class="btn o" id="mode-box">Box</button>
+<button class="btn o" id="mode-alt">Nări alt.</button>
 </div>
 
 <div id="custom-inhale-box" class="ctrl-box">
@@ -328,6 +330,12 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:12px;
 <div class="ctrl-head"><span>Box Breathing (pătrat din buline)</span><b id="box-step-val">4 sec / latură</b></div>
 <input type="range" id="box-slider" min="3" max="7" step="1" value="4">
 <div class="lbl">4 faze egale: inspir · menține · expir · menține, animate linie cu linie.</div>
+</div>
+
+<div id="preset-alt-info" class="ctrl-box" style="display:none">
+<div class="ctrl-head"><span>Alternate Nostril (Nadi Shodhana)</span><b id="alt-step-val">4 sec / fază</b></div>
+<input type="range" id="alt-slider" min="2" max="10" step="0.5" value="4">
+<div class="lbl">Inspir egal pe o nară (se umple tot semicercul, mai opac pe nara activă), apoi schimbi și expiri pe nara opusă.</div>
 </div>
 
 <div id="vis-mode-box" class="ctrl-box">
@@ -370,6 +378,14 @@ input[type=password]{width:100%;border:1px solid var(--line);border-radius:12px;
 <div class="lbl" style="font-size:11px;margin-top:2px">Audio CC BY 4.0 · Kevin MacLeod (incompetech.com)</div>
 </div>
 </div>
+
+<a href="./watch.html" class="card" style="display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:var(--ink);padding:14px 18px">
+<div>
+<div class="st" style="font-size:15px">⌚ Mod Ceas (Galaxy Watch 4 Classic)</div>
+<div class="lbl">Versiune ușoară de respirație cu suport pentru rotirea bezelului</div>
+</div>
+<span style="font-size:18px;color:var(--l)">→</span>
+</a>
 </section>
 
 <section class="view" id="v3"><h2 style="margin-top:6px">Profil & Setări</h2>
@@ -968,27 +984,37 @@ const TRACKS={
   med1:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2001.mp3',
   med2:'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Meditation%20Impromptu%2002.mp3'
 };
-let brCfg=ls.g('ritm:brcfg')||{mode:'flow',inhale:4,hold:0,exhale:6.5,boxStep:4,durMin:3,sound:true,vol:.55,track:'fluidscape',vis:'auto',haptic:true,autoFlip:false};
+let brCfg=ls.g('ritm:brcfg')||{mode:'flow',inhale:4,hold:0,exhale:6.5,boxStep:4,altStep:4,durMin:3,sound:true,vol:.55,track:'fluidscape',vis:'auto',haptic:true,autoFlip:false};
 if(brCfg.vol==null)brCfg.vol=.55;
 if(!brCfg.track||!TRACKS[brCfg.track])brCfg.track='fluidscape';
 if(!brCfg.boxStep)brCfg.boxStep=4;
+if(!brCfg.altStep)brCfg.altStep=4;
 if(!brCfg.vis)brCfg.vis='auto';
 if(brCfg.haptic==null)brCfg.haptic=true;
 
-let brState={open:false,closing:false,running:false,paused:false,remSec:180,elapsedSec:0,raf:null,lastTs:0,cycleT:0,lastPhase:null,activeVis:'aura'};
-let audioCtx=null,aud=null,fbOsc=null,audioFadeRaf=null;
+let brState={open:false,closing:false,running:false,paused:false,remSec:180,elapsedSec:0,raf:null,lastTs:0,cycleT:0,lastPhase:null,activeVis:'aura',lastClockSec:-1,lastWord:'',lastSubSec:-1};
+let audioCtx=null,aud=null,fbOsc=null,audioFadeRaf=null,brWakeLock=null;
 const brAudio=$('#br-audio');
 const brCanvas=$('#br-canvas');
 const brCtx=brCanvas?brCanvas.getContext('2d'):null;
+const brEls={
+  ov:$('#breathe-overlay'),
+  ring:$('#aura-ring'),
+  halo:$('#aura-halo'),
+  clock:$('#fs-clock'),
+  word:$('#aura-word'),
+  sub:$('#aura-sub'),
+  stage:$('.fs-stage')
+};
 
-// Constelație de cerculețe (ca în screen 1): 280 puncte într-o sferă densă spre margine
-const SPHERE_DOTS=Array.from({length:280},(_,i)=>{
+// Constelație de cerculețe (ca în screen 1): 240 puncte optimizate GPU (fără ctx.filter)
+const SPHERE_DOTS=Array.from({length:240},(_,i)=>{
   const h1=Math.sin(i*12.9898)*43758.5453;const u1=h1-Math.floor(h1);
   const h2=Math.sin(i*78.233)*43758.5453;const u2=h2-Math.floor(h2);
   const h3=Math.sin(i*39.425)*43758.5453;const u3=h3-Math.floor(h3);
   const ang=i*2.3999632+(u1-0.5)*0.32;
-  const dist=clamp(Math.pow((i+0.5)/280,0.36)+(u2-0.5)*0.07,0.04,1);
-  const rad=1.15+Math.pow(u3,1.65)*3.5;
+  const dist=clamp(Math.pow((i+0.5)/240,0.36)+(u2-0.5)*0.07,0.04,1);
+  const rad=1.2+Math.pow(u3,1.65)*3.5;
   const tone=u2>0.78?'#a3d2fa':u1>0.48?'#78b3eb':'#5c98d9';
   return{ang,dist,rad,tone,phase:u1*Math.PI*2};
 });
@@ -1015,36 +1041,51 @@ for(let r=0;r<BOX_N;r++){
   }
 }
 
+// Semicerc Alternate Nostril: 24 coloane (12 stânga, 12 dreapta) × 7 inele concentrice
+const ALT_COLS=24,ALT_RINGS=7;
+const ALT_RING_COLORS=['#2e7ce6','#458eed','#5fa1f2','#7ab4f6','#95c6f9','#b0d7fc','#cce7fe'];
+
 function sizeBrCanvas(){
-  if(!brCanvas||!brCtx)return;
-  const st=$('.fs-stage');if(!st)return;
-  const rect=st.getBoundingClientRect();
+  if(!brCanvas||!brCtx||!brEls.stage)return;
+  const rect=brEls.stage.getBoundingClientRect();
   const w=Math.max(240,rect.width||320),h=Math.max(240,rect.height||320);
-  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  const dpr=Math.min(window.devicePixelRatio||1,1.5);
   brCanvas.width=Math.round(w*dpr);brCanvas.height=Math.round(h*dpr);
   brCtx.setTransform(dpr,0,0,dpr,0,0);
   brState.cw=w;brState.ch=h;
 }
 window.addEventListener('resize',()=>{if(brState.open)sizeBrCanvas()});
 
+async function reqWakeLock(){
+  try{if('wakeLock' in navigator&&!brWakeLock)brWakeLock=await navigator.wakeLock.request('screen');}catch(e){}
+}
+function relWakeLock(){
+  try{if(brWakeLock){brWakeLock.release();brWakeLock=null;}}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&brState.open&&!brState.closing)reqWakeLock()});
+
 function softHaptic(phaseKey){
   if(!brCfg.haptic||!navigator.vibrate)return;
   try{
-    if(phaseKey==='inhale')navigator.vibrate([10,42,16]);
-    else if(phaseKey==='exhale')navigator.vibrate([14,48,8]);
-    else navigator.vibrate([8,30,8]);
+    navigator.vibrate(0);
+    if(phaseKey==='unlock')navigator.vibrate(18);
+    else if(phaseKey==='inhale')navigator.vibrate([26,52,38]);
+    else if(phaseKey==='exhale')navigator.vibrate([34,56,20]);
+    else navigator.vibrate([20,40,20]);
   }catch(e){}
 }
 
 function syncBreathUI(){
-  const is478=brCfg.mode==='478',isBox=brCfg.mode==='box';
-  $('#mode-flow').classList.toggle('on',!is478&&!isBox);
+  const is478=brCfg.mode==='478',isBox=brCfg.mode==='box',isAlt=brCfg.mode==='alt';
+  $('#mode-flow').classList.toggle('on',!is478&&!isBox&&!isAlt);
   $('#mode-478').classList.toggle('on',is478);
   $('#mode-box').classList.toggle('on',isBox);
-  $('#custom-inhale-box').style.display=(!is478&&!isBox)?'block':'none';
+  $('#mode-alt').classList.toggle('on',isAlt);
+  $('#custom-inhale-box').style.display=(!is478&&!isBox&&!isAlt)?'block':'none';
   $('#preset-478-info').style.display=is478?'block':'none';
   $('#preset-box-info').style.display=isBox?'block':'none';
-  $('#vis-mode-box').style.display=isBox?'none':'block';
+  $('#preset-alt-info').style.display=isAlt?'block':'none';
+  $('#vis-mode-box').style.display=(isBox||isAlt)?'none':'block';
 
   $('#vis-auto').classList.toggle('on',brCfg.vis==='auto');
   $('#vis-aura').classList.toggle('on',brCfg.vis==='aura');
@@ -1055,6 +1096,9 @@ function syncBreathUI(){
   }else if(isBox){
     const s=brCfg.boxStep||4;
     brCfg.inhale=s;brCfg.hold=s;brCfg.exhale=s;brCfg.hold2=s;
+  }else if(isAlt){
+    const s=brCfg.altStep||4;
+    brCfg.inhale=s;brCfg.hold=0;brCfg.exhale=s;brCfg.hold2=0;
   }else{
     brCfg.hold=0;brCfg.hold2=0;
     brCfg.exhale=Math.round((brCfg.inhale+2.5)*10)/10;
@@ -1065,6 +1109,8 @@ function syncBreathUI(){
   $('#auto-exhale-lbl').innerHTML=`Expirare calculată automat: <b>${brCfg.exhale} sec</b> (fără pauză)`;
   $('#box-slider').value=brCfg.boxStep||4;
   $('#box-step-val').textContent=`${brCfg.boxStep||4} sec / latură`;
+  $('#alt-slider').value=brCfg.altStep||4;
+  $('#alt-step-val').textContent=`${brCfg.altStep||4} sec / nară`;
 
   $('#dur-slider').value=brCfg.durMin;
   $('#br-vol').value=Math.round((brCfg.vol==null?.55:brCfg.vol)*100);
@@ -1074,7 +1120,9 @@ function syncBreathUI(){
   $('#br-haptic').checked=brCfg.haptic;
 
   $('#br-card-title').textContent=`Sesiune de respirație · ${brCfg.durMin} min`;
-  $('#br-card-sub').textContent=isBox
+  $('#br-card-sub').textContent=isAlt
+    ?`Nări alternate ${brCfg.altStep}s ↔ ${brCfg.altStep}s (semicerc)`
+    :isBox
     ?`Box ${brCfg.boxStep} · ${brCfg.boxStep} · ${brCfg.boxStep} · ${brCfg.boxStep} (pătrat din buline)`
     :is478?`4 · 7 · 8`:`${brCfg.inhale}s inspiri · ${brCfg.exhale}s expiri`;
   ls.s('ritm:brcfg',brCfg);
@@ -1083,11 +1131,13 @@ function syncBreathUI(){
 $('#mode-flow').onclick=()=>{brCfg.mode='flow';syncBreathUI();};
 $('#mode-478').onclick=()=>{brCfg.mode='478';syncBreathUI();};
 $('#mode-box').onclick=()=>{brCfg.mode='box';syncBreathUI();};
+$('#mode-alt').onclick=()=>{brCfg.mode='alt';syncBreathUI();};
 $('#vis-auto').onclick=()=>{brCfg.vis='auto';syncBreathUI();};
 $('#vis-aura').onclick=()=>{brCfg.vis='aura';syncBreathUI();};
 $('#vis-dots').onclick=()=>{brCfg.vis='dots';syncBreathUI();};
 $('#inhale-slider').oninput=e=>{brCfg.inhale=+e.target.value;syncBreathUI();};
 $('#box-slider').oninput=e=>{brCfg.boxStep=+e.target.value;syncBreathUI();};
+$('#alt-slider').oninput=e=>{brCfg.altStep=+e.target.value;syncBreathUI();};
 $('#dur-slider').oninput=e=>{brCfg.durMin=+e.target.value;syncBreathUI();};
 $('#br-vol').oninput=e=>{brCfg.vol=e.target.value/100;ls.s('ritm:brcfg',brCfg);if(brAudio&&!brState.closing)brAudio.volume=clamp(brCfg.vol,0,1);};
 $('#br-track').onchange=e=>{brCfg.track=e.target.value;ls.s('ritm:brcfg',brCfg);if(brState.open&&brCfg.sound&&!brState.paused)startCalmAudio();};
@@ -1160,6 +1210,7 @@ function startOfflinePad(){
   }catch(e){}
 }
 
+// Randare rapidă 60fps fără ctx.filter (difuzia se face ieftin cu halou subtil la expir)
 function drawDotSphere(progress,nowMs){
   if(!brCtx)return;
   const w=brState.cw||320,h=brState.ch||320,cx=w/2,cy=h/2;
@@ -1167,26 +1218,24 @@ function drawDotSphere(progress,nowMs){
   const maxR=Math.min(w,h)*0.43;
   const scale=0.54+progress*0.44;
   const riseY=-progress*11;
-  const blurPx=(1-progress)*4.0;
-  const baseAlpha=0.22+progress*0.74;
+  const baseAlpha=0.24+progress*0.72;
+  const softExpand=1+(1-progress)*0.9;
 
-  brCtx.save();
-  if('filter' in brCtx)brCtx.filter=blurPx>0.25?`blur(${blurPx.toFixed(1)}px)`:'none';
   for(let i=0;i<SPHERE_DOTS.length;i++){
     const d=SPHERE_DOTS[i];
-    const drift=Math.sin(nowMs*0.0012+d.phase)*2.2*(0.4+0.6*progress);
+    const drift=Math.sin(nowMs*0.0012+d.phase)*2.0*(0.4+0.6*progress);
     const r=d.dist*maxR*scale;
     const x=cx+Math.cos(d.ang)*r;
     const y=cy+Math.sin(d.ang)*r+riseY+drift;
-    const dotR=d.rad*(0.76+0.34*progress);
-    const edgeFade=1-d.dist*0.28*(1-progress);
-    brCtx.globalAlpha=clamp(baseAlpha*edgeFade,0.08,0.95);
+    const dotR=d.rad*(0.76+0.34*progress)*softExpand;
+    const edgeFade=1-d.dist*0.26*(1-progress);
+    brCtx.globalAlpha=clamp(baseAlpha*edgeFade,0.08,0.94);
     brCtx.fillStyle=d.tone;
     brCtx.beginPath();
     brCtx.arc(x,y,dotR,0,Math.PI*2);
     brCtx.fill();
   }
-  brCtx.restore();
+  brCtx.globalAlpha=1;
 }
 
 function drawBoxGrid(cycleNorm){
@@ -1196,7 +1245,6 @@ function drawBoxGrid(cycleNorm){
   const half=Math.min(w,h)*0.39;
   const endFade=cycleNorm>3.72?clamp((4-cycleNorm)/0.28,0.16,1):1;
 
-  brCtx.save();
   for(let i=0;i<BOX_DOTS.length;i++){
     const d=BOX_DOTS[i];
     const x=cx+d.wx*half;
@@ -1206,7 +1254,6 @@ function drawBoxGrid(cycleNorm){
     const ease=u===0?0:(1-Math.pow(1-u,3));
     const wave=raw>0&&raw<1.15?Math.sin(Math.min(1,raw)*Math.PI):0;
 
-    // Fantomă subtilă pentru pătratul neactivat încă
     if(ease<=0.01){
       brCtx.globalAlpha=0.11;
       brCtx.fillStyle='#6aa5e3';
@@ -1216,40 +1263,106 @@ function drawBoxGrid(cycleNorm){
       continue;
     }
 
-    const blurVal=(1-ease)*2.6+(1-endFade)*2.2;
-    if('filter' in brCtx)brCtx.filter=blurVal>0.3?`blur(${blurVal.toFixed(1)}px)`:'none';
     const r=d.baseR*(0.45+0.55*ease+0.24*wave);
-    brCtx.globalAlpha=clamp((0.12+0.82*ease)*endFade,0.06,0.94);
+    brCtx.globalAlpha=clamp((0.14+0.80*ease)*endFade,0.06,0.94);
     brCtx.fillStyle=wave>0.2?'#99ccfa':(Math.max(Math.abs(d.nx),Math.abs(d.ny))>0.65?'#5c98d9':'#78b4ec');
     brCtx.beginPath();
     brCtx.arc(x,y,r,0,Math.PI*2);
     brCtx.fill();
   }
-  brCtx.restore();
+  brCtx.globalAlpha=1;
+}
+
+function drawAltNostril(breathLvl,activeSide,isInhale){
+  if(!brCtx)return;
+  const w=brState.cw||320,h=brState.ch||320;
+  brCtx.clearRect(0,0,w,h);
+  const cx=w/2,cy=h*0.64;
+  const maxR=Math.min(w*0.45,h*0.56),minR=maxR*0.14;
+  const ringStep=(maxR-minR)/ALT_RINGS;
+  const dAng=Math.PI/ALT_COLS;
+
+  // 1. Grila polară fină continuă
+  brCtx.strokeStyle='rgba(85,140,200,0.20)';
+  brCtx.lineWidth=0.9;
+  for(let rg=0;rg<=ALT_RINGS;rg++){
+    brCtx.beginPath();
+    brCtx.arc(cx,cy,minR+rg*ringStep,Math.PI,Math.PI*2);
+    brCtx.stroke();
+  }
+  for(let col=0;col<=ALT_COLS;col++){
+    const a=Math.PI+col*dAng;
+    brCtx.beginPath();
+    brCtx.moveTo(cx+Math.cos(a)*minR,cy+Math.sin(a)*minR);
+    brCtx.lineTo(cx+Math.cos(a)*maxR,cy+Math.sin(a)*maxR);
+    brCtx.stroke();
+  }
+
+  // 2. Întregul semicerc se umple (inspir) și se golește (expir), cu gradient fin fără separare bruscă la mijloc
+  if(breathLvl>0.005){
+    for(let col=0;col<ALT_COLS;col++){
+      const a0=Math.PI+col*dAng,a1=a0+dAng;
+      const xNorm=Math.cos(a0+dAng*0.5); // -1 stânga, 0 sus, +1 dreapta
+      const tSide=activeSide==='L'?(0.5-0.5*xNorm):(0.5+0.5*xNorm); // 1 pe nara activă, 0 pe cea închisă
+      const sideOpacity=0.28+0.64*Math.pow(tSide,0.85);
+
+      for(let rg=0;rg<ALT_RINGS;rg++){
+        const ringRatio=rg/(ALT_RINGS-1);
+        const thresh=ringRatio*0.78+(isInhale?(1-tSide):tSide)*0.22;
+        const cellU=clamp((breathLvl-thresh*0.72)/0.28,0,1);
+        if(cellU<=0.01)continue;
+        const rIn=minR+rg*ringStep+0.5;
+        const rOut=minR+(rg+1)*ringStep-0.5;
+        brCtx.globalAlpha=clamp(cellU*sideOpacity*(1-rg*0.06),0.04,0.92);
+        brCtx.fillStyle=ALT_RING_COLORS[rg];
+        brCtx.beginPath();
+        brCtx.arc(cx,cy,rOut,a0,a1);
+        brCtx.arc(cx,cy,rIn,a1,a0,true);
+        brCtx.closePath();
+        brCtx.fill();
+      }
+    }
+  }
+
+  // 3. Indicator nară activă vs închisă sub linia de bază
+  brCtx.globalAlpha=1;
+  brCtx.font='600 11px Inter,sans-serif';
+  brCtx.textAlign='center';
+  const lx=cx-maxR*0.52,rx=cx+maxR*0.52,ly=cy+18;
+  const arrow=isInhale?'↑':'↓';
+  brCtx.fillStyle=activeSide==='L'?'#255fa6':'rgba(77,118,163,0.48)';
+  brCtx.fillText(activeSide==='L'?`● Stânga ${arrow}`:'○ Stânga (închisă)',lx,ly);
+  brCtx.fillStyle=activeSide==='R'?'#255fa6':'rgba(77,118,163,0.48)';
+  brCtx.fillText(activeSide==='R'?`● Dreapta ${arrow}`:'○ Dreapta (închisă)',rx,ly);
 }
 
 function openBreathSession(){
   let vis='aura';
-  if(brCfg.mode==='box'){
-    vis='box';
-  }else if(brCfg.vis==='dots'){
-    vis='dots';
-  }else if(brCfg.vis==='auto'){
+  if(brCfg.mode==='box')vis='box';
+  else if(brCfg.mode==='alt')vis='alt';
+  else if(brCfg.vis==='dots')vis='dots';
+  else if(brCfg.vis==='auto'){
     brCfg.autoFlip=!brCfg.autoFlip;
     ls.s('ritm:brcfg',brCfg);
     vis=brCfg.autoFlip?'dots':'aura';
   }
 
-  brState={open:true,closing:false,running:true,paused:false,remSec:brCfg.durMin*60,elapsedSec:0,raf:null,lastTs:performance.now(),cycleT:0,lastPhase:null,activeVis:vis};
-  $('#fs-pattern-lbl').textContent=brCfg.mode==='box'
+  softHaptic('unlock');
+  reqWakeLock();
+  brState={open:true,closing:false,running:true,paused:false,remSec:brCfg.durMin*60,elapsedSec:0,raf:null,lastTs:performance.now(),cycleT:0,lastPhase:null,activeVis:vis,lastClockSec:-1,lastWord:'',lastSubSec:-1};
+  $('#fs-pattern-lbl').textContent=brCfg.mode==='alt'
+    ?`Nări alternate ${brCfg.altStep}s ↔ ${brCfg.altStep}s`
+    :brCfg.mode==='box'
     ?`Box ${brCfg.boxStep}s · ${brCfg.boxStep}s · ${brCfg.boxStep}s · ${brCfg.boxStep}s`
     :(brCfg.mode==='478'?'4s · 7s · 8s':`${brCfg.inhale}s inspir · ${brCfg.exhale}s expir`);
   $('#fs-sound-toggle').textContent=brCfg.sound?'🔊 Sunet ON':'🔇 Sunet OFF';
   $('#fs-pause').textContent='Pauză';
 
-  const ov=$('#breathe-overlay');
+  const ov=brEls.ov;
   ov.classList.remove('closing');
-  ov.classList.toggle('dots-mode',vis==='dots'||vis==='box');
+  ov.classList.toggle('dots-mode',vis==='dots'||vis==='box'||vis==='alt');
+  ov.classList.toggle('alt-mode',vis==='alt');
+  document.body.classList.add('breathing');
   ov.style.display='flex';
   void ov.offsetWidth;
   ov.classList.add('open');
@@ -1270,29 +1383,44 @@ function breathLoop(ts){
     brState.cycleT+=dt;
 
     const totalSecInt=Math.ceil(brState.remSec);
-    $('#fs-clock').textContent=`${pad(Math.floor(totalSecInt/60))}:${pad(totalSecInt%60)}`;
-
-    const inh=brCfg.inhale,hld=brCfg.hold,exh=brCfg.exhale,hld2=brCfg.hold2||0;
-    const totalCycle=inh+hld+exh+hld2;
-    const t=brState.cycleT%totalCycle;
+    if(totalSecInt!==brState.lastClockSec){
+      brState.lastClockSec=totalSecInt;
+      brEls.clock.textContent=`${pad(Math.floor(totalSecInt/60))}:${pad(totalSecInt%60)}`;
+    }
 
     let phaseWord='inspiră',phaseKey='inhale',phaseRem=0,progress=0,boxNorm=0;
-    if(t<inh){
-      phaseWord='inspiră';phaseKey='inhale';phaseRem=Math.ceil(inh-t);
-      progress=0.5-0.5*Math.cos(Math.PI*(t/inh));
-      boxNorm=t/inh;
-    }else if(t<inh+hld){
-      phaseWord='menține';phaseKey='hold1';phaseRem=Math.ceil(inh+hld-t);
-      progress=1;
-      boxNorm=1+(t-inh)/hld;
-    }else if(t<inh+hld+exh){
-      phaseWord='expiră';phaseKey='exhale';phaseRem=Math.ceil(inh+hld+exh-t);
-      progress=0.5+0.5*Math.cos(Math.PI*((t-inh-hld)/exh));
-      boxNorm=2+(t-inh-hld)/exh;
+    let altSide='L',altInhale=true;
+
+    if(brCfg.mode==='alt'){
+      const s=brCfg.altStep||4,totalCycle=s*4,t=brState.cycleT%totalCycle;
+      const stepIdx=Math.floor(t/s),localT=t-stepIdx*s,u=0.5-0.5*Math.cos(Math.PI*(localT/s));
+      phaseRem=Math.ceil(s-localT);
+      if(stepIdx===0){phaseWord='inspiră · stânga';phaseKey='inhale';altSide='L';altInhale=true;progress=u;}
+      else if(stepIdx===1){phaseWord='expiră · dreapta';phaseKey='exhale';altSide='R';altInhale=false;progress=1-u;}
+      else if(stepIdx===2){phaseWord='inspiră · dreapta';phaseKey='inhale';altSide='R';altInhale=true;progress=u;}
+      else{phaseWord='expiră · stânga';phaseKey='exhale';altSide='L';altInhale=false;progress=1-u;}
     }else{
-      phaseWord='menține';phaseKey='hold2';phaseRem=Math.ceil(totalCycle-t);
-      progress=0;
-      boxNorm=3+(t-inh-hld-exh)/hld2;
+      const inh=brCfg.inhale,hld=brCfg.hold,exh=brCfg.exhale,hld2=brCfg.hold2||0;
+      const totalCycle=inh+hld+exh+hld2;
+      const t=brState.cycleT%totalCycle;
+
+      if(t<inh){
+        phaseWord='inspiră';phaseKey='inhale';phaseRem=Math.ceil(inh-t);
+        progress=0.5-0.5*Math.cos(Math.PI*(t/inh));
+        boxNorm=t/inh;
+      }else if(t<inh+hld){
+        phaseWord='menține';phaseKey='hold1';phaseRem=Math.ceil(inh+hld-t);
+        progress=1;
+        boxNorm=1+(t-inh)/hld;
+      }else if(t<inh+hld+exh){
+        phaseWord='expiră';phaseKey='exhale';phaseRem=Math.ceil(inh+hld+exh-t);
+        progress=0.5+0.5*Math.cos(Math.PI*((t-inh-hld)/exh));
+        boxNorm=2+(t-inh-hld)/exh;
+      }else{
+        phaseWord='menține';phaseKey='hold2';phaseRem=Math.ceil(totalCycle-t);
+        progress=0;
+        boxNorm=3+(t-inh-hld-exh)/hld2;
+      }
     }
 
     if(brState.lastPhase!==phaseKey){
@@ -1300,23 +1428,23 @@ function breathLoop(ts){
       brState.lastPhase=phaseKey;
     }
 
-    if(brState.activeVis==='box'){
+    if(brState.activeVis==='alt'){
+      drawAltNostril(progress,altSide,altInhale);
+    }else if(brState.activeVis==='box'){
       drawBoxGrid(boxNorm);
     }else if(brState.activeVis==='dots'){
       drawDotSphere(progress,ts);
     }else{
-      const ring=$('#aura-ring'),halo=$('#aura-halo');
-      const scale=0.55+progress*0.45,opacity=0.35+progress*0.65,blurPx=26-progress*20,haloBlur=44-progress*22;
-      ring.style.transform=`scale(${scale.toFixed(3)})`;
-      ring.style.opacity=opacity.toFixed(3);
-      ring.style.filter=`blur(${blurPx.toFixed(1)}px)`;
-      halo.style.transform=`scale(${(scale*1.12).toFixed(3)})`;
-      halo.style.opacity=(0.28+progress*0.45).toFixed(3);
-      halo.style.filter=`blur(${haloBlur.toFixed(1)}px)`;
+      const scale=0.55+progress*0.45,opacity=0.35+progress*0.65;
+      const s1=scale.toFixed(3),s2=(scale*1.12).toFixed(3);
+      brEls.ring.style.transform=`scale3d(${s1},${s1},1)`;
+      brEls.ring.style.opacity=opacity.toFixed(3);
+      brEls.halo.style.transform=`scale3d(${s2},${s2},1)`;
+      brEls.halo.style.opacity=(0.28+progress*0.45).toFixed(3);
     }
 
-    $('#aura-word').textContent=phaseWord;
-    $('#aura-sub').textContent=`${phaseRem}s`;
+    if(phaseWord!==brState.lastWord){brState.lastWord=phaseWord;brEls.word.textContent=phaseWord;}
+    if(phaseRem!==brState.lastSubSec){brState.lastSubSec=phaseRem;brEls.sub.textContent=`${phaseRem}s`;}
 
     if(aud&&aud.online&&brCfg.sound&&!brAudio.paused){
       const fadeIn=Math.min(1,(ts-aud.started)/2200);
@@ -1335,11 +1463,13 @@ function finishBreathSession(completedFull){
   brState.closing=true;
   cancelAnimationFrame(brState.raf);
   stopCalmAudio(false);
+  relWakeLock();
+  document.body.classList.remove('breathing');
 
-  const ov=$('#breathe-overlay');
+  const ov=brEls.ov;
   ov.classList.add('closing');
   setTimeout(()=>{
-    ov.classList.remove('open','closing','dots-mode');
+    ov.classList.remove('open','closing','dots-mode','alt-mode');
     ov.style.display='none';
     brState.open=false;
     brState.closing=false;
